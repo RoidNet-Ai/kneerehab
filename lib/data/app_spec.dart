@@ -12,6 +12,9 @@ const AppSpec spec = AppSpec(
   seedColor: Color(0xFF3A6EA5),
   introEn: 'A week-by-week rehabilitation plan after knee or hip replacement, with the daily exercises, the walking targets, the swelling rules and the warning signs that mean call the surgical team.',
   introAr: 'خطة تأهيل أسبوعاً بأسبوع بعد تبديل الركبة أو الورك، مع التمارين اليومية وأهداف المشي وقواعد التورم والعلامات التي تعني اتصلي بالفريق الجراحي.',
+  hasSignature: true,
+  signatureTitleEn: 'Bend dial',
+  signatureTitleAr: 'مقياس الثني',
   reportTitleEn: 'Recovery record',
   reportTitleAr: 'سجل التعافي',
   sections: [
