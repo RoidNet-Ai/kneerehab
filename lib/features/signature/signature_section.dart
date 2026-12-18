@@ -29,11 +29,11 @@ class SignatureSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
-    final doneSteps = state.doneSteps.length;
+    final doneSteps = state.displayDoneSteps;
     final week = (doneSteps ~/ 3).clamp(0, 11);
     final scheme = Theme.of(context).colorScheme;
 
-    final sessions = state.entries
+    final sessions = state.displayEntries
         .where((e) => e.values['pain_before'] is num && e.values['pain_after'] is num)
         .take(10)
         .toList();
