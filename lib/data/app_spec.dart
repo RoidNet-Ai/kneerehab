@@ -546,9 +546,17 @@ const AppSpec spec = AppSpec(
   ],
   logFields: [
     LogField(
-      key: 'pain',
-      labelEn: 'Pain',
-      labelAr: 'الألم',
+      key: 'pain_before',
+      labelEn: 'Pain before the session',
+      labelAr: 'الألم قبل الجلسة',
+      kind: FieldKind.scale,
+      min: 0,
+      max: 10,
+    ),
+    LogField(
+      key: 'pain_after',
+      labelEn: 'Pain after the session',
+      labelAr: 'الألم بعد الجلسة',
       kind: FieldKind.scale,
       min: 0,
       max: 10,

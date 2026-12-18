@@ -4,7 +4,7 @@ Twelve-week knee and hip replacement recovery programme: daily exercises, walkin
 
 - Package: `com.roidnet.kneerehab`
 - Name: Knee & Hip Rehab Plan / خطة تأهيل الركبة والورك
-- Content: 49 guide entries in English and Arabic, 8 sections, 12 programme weeks, 5 log fields.
+- Content: 49 guide entries in English and Arabic, 8 sections, 12 programme weeks, 6 log fields.
 - Languages: English and Arabic, full RTL, Latin digits.
 - Storage: on device only (shared_preferences). No account, no network calls, no analytics, no ads.
 
