@@ -1,0 +1,66 @@
+# Store copy: Knee & Hip Rehab Plan
+
+Copy is final for both stores. Nothing here is uploaded: the repo only holds the text.
+
+## English
+
+- App name (21 chars): Knee & Hip Rehab Plan
+- Subtitle / short description (85 chars): Twelve weeks of exercises, walking targets and warning signs after joint replacement.
+- Keywords: knee replacement recovery, knee replacement exercises, hip replacement exercises, knee rehab, post surgery exercises
+
+Full description:
+
+Knee and Hip Rehab Plan is twelve weeks of staged rehabilitation after a knee or hip replacement, built on NHS recovery guidance.
+
+It starts before the operation, because prehabilitation shortens the stay: strengthen the arms and the unoperated leg, learn the exercises while you are comfortable, set the house up, and arrange the first two weeks of help.
+
+Then the daily set, with the reason for each: ankle pumps for circulation and clot prevention, quadriceps squeezes to get the leg straight, heel slides for bend, sit to stand for the stairs, and the hip precautions that prevent dislocation.
+
+The programme walks from the first days on the ward to strength and endurance at twelve weeks, and it explains what each stage is for: the wound and swelling in weeks one and two, ninety degrees of bend by week six, resistance and walking distance after that.
+
+The warning signs are separate and blunt: calf pain or swelling, chest pain or breathlessness, fever with a hot wound, and a hip that gives way.
+
+Log pain, swelling, minutes walked and knee bend. The summary is one page for the follow-up appointment.
+
+Works offline. No account, no cloud, no analytics, no ads. English and Arabic with full right-to-left layout.
+
+This is a general plan and a record, not a medical device, and it does not replace your surgeon or physiotherapist.
+
+## Arabic
+
+- App name (23 chars): خطة تأهيل الركبة والورك
+- Subtitle / short description (79 chars): اثنا عشر أسبوعاً من التمارين وأهداف المشي والعلامات التحذيرية بعد تبديل المفصل.
+- Keywords: تأهيل الركبة, تبديل الركبة, تمارين الركبة, تبديل الورك, تمارين بعد العملية
+
+Full description:
+
+خطة تأهيل الركبة والورك اثنا عشر أسبوعاً من التأهيل التدريجي بعد تبديل الركبة أو الورك، مبنية على إرشادات هيئة الصحة البريطانية.
+
+تبدأ قبل العملية لأن التأهيل المسبق يقصّر الإقامة: قوِّ الذراعين والساق غير المعمولة وتعلم التمارين وأنت مرتاح وجهّز البيت ورتب مساعدة الأسبوعين الأولين.
+
+ثم المجموعة اليومية مع سبب كل تمرين: تحريك الكاحل للدوران والوقاية من الجلطات وضغط الفخذ لاستقامة الساق وسحب الكعب للثني والجلوس والوقوف للدرج واحتياطات الورك التي تمنع الخلع.
+
+ويمشي البرنامج من الأيام الأولى في القسم إلى القوة والتحمل في الأسبوع الثاني عشر، ويشرح غرض كل مرحلة: الجرح والتورم في الأسبوعين الأولين وتسعين درجة ثني بحلول السادس ثم المقاومة ومسافة المشي.
+
+والعلامات التحذيرية منفصلة وصريحة: ألم أو تورم السمانة وألم الصدر أو ضيق النفس والحرارة مع جرح ساخن وورك ينهار.
+
+سجّل الألم والتورم ودقائق المشي وثني الركبة. والملخص صفحة واحدة لموعد المتابعة.
+
+يعمل دون إنترنت. لا حساب ولا سحابة ولا تحليلات ولا إعلانات. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+
+هذه خطة عامة وسجل وليست جهازاً طبياً ولا تستبدل جراحك أو أخصائي العلاج الطبيعي.
+
+## Screenshot plan (phone, 8 shots per language)
+
+- The twelve-week plan with progress
+- A week card with its three steps
+- The daily exercise list with counts
+- Hip precautions screen
+- The log with pain, swelling and bend filled
+- The recovery summary ready to copy
+- Red flags screen
+- Settings with the language switch
+
+## Store declarations
+
+Health declaration: rehabilitation information and a personal record, no diagnosis, no individual advice. Data safety: all data on device. Ads: none. Privacy policy required before upload.
