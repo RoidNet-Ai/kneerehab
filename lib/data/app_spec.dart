@@ -244,7 +244,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Chest pain or sudden breathlessness',
           titleAr: 'ألم صدر أو ضيق نفس مفاجئ',
           bodyEn: 'Call emergency services. A clot in the lung is a medical emergency.',
-          bodyAr: 'اتصل بالطوارئ. جلطة الرئة حالة طارئة.',
+          bodyAr: 'اتصل بالطوارئ فوراً، فجلطة الرئة حالة طارئة تحتاج علاجاً في دقائق.',
           source: Source('NHS: pulmonary embolism', 'https://www.nhs.uk/conditions/pulmonary-embolism/'),
         ),
         Item(
