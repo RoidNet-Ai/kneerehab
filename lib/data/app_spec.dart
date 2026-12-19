@@ -448,6 +448,41 @@ const AppSpec spec = AppSpec(
         ),
       ],
     ),
+    Section(
+      id: 'how_the_plan_moves',
+      titleEn: 'How the plan moves with you',
+      titleAr: 'كيف يتقدّم البرنامج معك',
+      subtitleEn: '',
+      subtitleAr: '',
+      items: [
+        Item(
+          titleEn: 'Discomfort is expected; severe pain is the stop signal',
+          titleAr: 'الانزعاج متوقع، والألم الشديد إشارة توقف',
+          bodyEn: 'The NHS leaflet for knee replacement rehabilitation says exercises may make the knee feel tight and uncomfortable, and that this is normal as long as it is tolerable for you. It also says to ease back when the exercises cause severe or extreme pain, and that this is not a no-pain-no-gain situation.',
+          bodyAr: 'تقول نشرة هيئة الصحة البريطانية لتأهيل استبدال الركبة إن التمارين قد تجعل الركبة مشدودة وغير مرتاحة، وإن هذا طبيعي ما دام محتملاً لك. وتقول أيضاً إن عليك التخفيف حين تسبب التمارين ألماً شديداً، وإن الأمر ليس «لا ألم بلا نتيجة».',
+          source: Source('West Suffolk Hospital NHS: advice following total knee replacement', 'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf'),
+        ),
+        Item(
+          titleEn: 'Swelling that does not settle means the day was too much',
+          titleAr: 'تورم لا يخف يعني أن اليوم كان زائداً',
+          bodyEn: 'The same leaflet says swelling can be expected for months and is usually related to activity, but it should always decrease when the leg is elevated. Swelling that stays up after elevation is the signal that the load was too much, not that you need to push harder.',
+          bodyAr: 'تقول النشرة نفسها إن التورم متوقع لأشهر ويرتبط عادة بالنشاط، لكنه يجب أن يخف دائماً عند رفع الساق. والتورم الذي يبقى بعد الرفع إشارة إلى أن الحمل زائد، لا إلى أن عليك أن تدفع أكثر.',
+          source: Source('West Suffolk Hospital NHS: advice following total knee replacement', 'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf'),
+        ),
+        Item(
+          titleEn: 'This app climbs on your numbers, not on the calendar',
+          titleAr: 'هذا التطبيق يتقدّم بأرقامك لا بالتقويم',
+          bodyEn: 'A plan that advances because a week has passed is a calendar, not a coach. The card on the programme screen reads the pain you logged after your last session and the session before it, and decides from those. A week is a label on the stage; your pain is what moves you.',
+          bodyAr: 'خطة تتقدم لأن أسبوعاً مضى هي تقويم لا مدرّب. البطاقة في شاشة البرنامج تقرأ الألم الذي سجلته بعد جلستك الأخيرة والتي قبلها، وتقرر منهما. الأسبوع اسم للمرحلة، وألمك هو ما يحرّكك.',
+        ),
+        Item(
+          titleEn: 'Rest is a stage with a way out, not a failure',
+          titleAr: 'الراحة مرحلة لها مخرج، لا فشل',
+          bodyEn: 'When the app says rest, it also says what would move you on: swelling settling and pain at three or under puts you back into the same stage the next day. Rest without a condition is how people stop doing their exercises altogether.',
+          bodyAr: 'حين يقول التطبيق ارتح، يقول أيضاً ما يعيدك إلى التقدم: خفّة التورم وألم عند ثلاثة أو أقل يعيدانك إلى المرحلة نفسها في اليوم التالي. والراحة بلا شرط هي الطريق إلى ترك التمارين كلها.',
+        ),
+      ],
+    ),
   ],
   weeks: [
     Week(
@@ -634,6 +669,11 @@ const AppSpec spec = AppSpec(
     ),
   ],
   sources: [
+    Source(
+      'West Suffolk Hospital NHS: advice following total knee replacement',
+      'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf',
+      labelAr: 'مستشفى وست سوفولك: نصائح بعد استبدال الركبة',
+    ),
     Source('NHS: Knee replacement', 'https://www.nhs.uk/conditions/knee-replacement/'),
     Source('NHS: Knee replacement recovery', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
     Source('NHS: Hip replacement recovery', 'https://www.nhs.uk/conditions/hip-replacement/recovery/'),

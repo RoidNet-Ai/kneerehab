@@ -5,6 +5,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
+import 'progression.dart';
 
 class ProgramPage extends StatelessWidget {
   const ProgramPage({super.key, required this.state});
@@ -20,6 +21,8 @@ class ProgramPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
+          _ProgressionCard(state: state),
+          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(18),
@@ -72,6 +75,118 @@ class ProgramPage extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+
+/// What the last logged session says about the next one. The plan used to be
+/// the same twelve weeks for everyone; this is the part that reads the pain the
+/// person scored and decides whether to climb, hold, step back or rest, in the
+/// numbers they typed rather than in a generic instruction.
+class _ProgressionCard extends StatelessWidget {
+  const _ProgressionCard({required this.state});
+
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = state.lang;
+    final ar = lang == 'ar';
+    final scheme = Theme.of(context).colorScheme;
+    final entries = state.entries;
+    if (entries.isEmpty) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                ar ? 'ما تقوله جلستك الأخيرة' : 'What your last session says',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                ar
+                    ? 'سجّل الألم بعد أول جلسة، وسيقرأ التطبيق الرقم ويخبرك هل تتقدم أو تثبت أو تعود مرحلة، مع السبب.'
+                    : 'Log the pain after your first session and the app reads the number: it tells you whether to climb, hold or go back a stage, and why.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final latest = entries.first;
+    final painAfter = (latest.values['pain_after'] as num?)?.toInt();
+    if (painAfter == null) {
+      return const SizedBox.shrink();
+    }
+    final decision = decideProgression(
+      painAfter: painAfter,
+      painBefore: (latest.values['pain_before'] as num?)?.toInt(),
+      swelling: (latest.values['swelling'] as num?)?.toInt() ?? 0,
+    );
+    final tone = switch (decision.action) {
+      Progression.advance => scheme.primary,
+      Progression.hold => scheme.tertiary,
+      Progression.stepBack => scheme.error,
+      Progression.rest => scheme.error,
+    };
+    final headline = switch (decision.action) {
+      Progression.advance => ar ? 'تتقدّم مرحلة' : 'Move up a stage',
+      Progression.hold => ar ? 'أعد هذه المرحلة' : 'Repeat this stage',
+      Progression.stepBack => ar ? 'ارجع مرحلة' : 'Go back a stage',
+      Progression.rest => ar ? 'ارتح اليوم' : 'Rest today',
+    };
+    return Card(
+      color: tone.withValues(alpha: 0.07),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.insights_outlined, size: 18, color: tone),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    ar ? 'ما تقوله جلستك الأخيرة' : 'What your last session says',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              headline,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(color: tone, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              decision.reason(lang),
+              style: const TextStyle(height: 1.5),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: scheme.surfaceContainerHighest.withValues(alpha: 0.6),
+              ),
+              child: Text(
+                decision.next(lang),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(height: 1.5),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
