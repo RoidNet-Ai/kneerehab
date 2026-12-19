@@ -5,8 +5,9 @@ Copy is final for both stores. Nothing here is uploaded: the repo only holds the
 ## English
 
 - App name (21 chars): Knee & Hip Rehab Plan
-- Subtitle / short description (85 chars): Twelve weeks of exercises, walking targets and warning signs after joint replacement.
-- Keywords: knee replacement recovery, knee replacement exercises, hip replacement exercises, knee rehab, post surgery exercises
+- App Store subtitle (26 chars): Twelve weeks, step by step
+- Play short description (73 chars): Twelve weeks of exercises, walking targets and signs after joint surgery.
+- Keywords: knee rehab, hip replacement exercises, physiotherapy plan, knee pain, rehab tracker
 
 Full description:
 
@@ -22,14 +23,15 @@ The warning signs are separate and blunt: calf pain or swelling, chest pain or b
 
 Log pain, swelling, minutes walked and knee bend. The summary is one page for the follow-up appointment.
 
-Works offline. No account and no cloud: your entries stay on the phone. The free version shows one non-personalised banner ad, and Pro removes it. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on the phone. The app carries one non-personalised banner ad, and the lifetime purchase removes it. English and Arabic with full right-to-left layout.
 
 This is a general plan and a record, not a medical device, and it does not replace your surgeon or physiotherapist.
 
 ## Arabic
 
 - App name (23 chars): خطة تأهيل الركبة والورك
-- Subtitle / short description (79 chars): اثنا عشر أسبوعاً من التمارين وأهداف المشي والعلامات التحذيرية بعد تبديل المفصل.
+- App Store subtitle (27 chars): اثنا عشر أسبوعاً خطوة بخطوة
+- Play short description (79 chars): اثنا عشر أسبوعاً من التمارين وأهداف المشي والعلامات التحذيرية بعد تبديل المفصل.
 - Keywords: تأهيل الركبة, تبديل الركبة, تمارين الركبة, تبديل الورك, تمارين بعد العملية
 
 Full description:
@@ -46,7 +48,7 @@ Full description:
 
 سجّل الألم والتورم ودقائق المشي وثني الركبة. والملخص صفحة واحدة لموعد المتابعة.
 
-يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. النسخة المجانية تعرض إعلاناً واحداً غير مخصص، وبرو تزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. يحمل التطبيق إعلاناً واحداً غير مخصص، والشراء لمرة واحدة يزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
 هذه خطة عامة وسجل وليست جهازاً طبياً ولا تستبدل جراحك أو أخصائي العلاج الطبيعي.
 
