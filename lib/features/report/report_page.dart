@@ -54,7 +54,7 @@ class ReportPage extends StatelessWidget {
     lines.add('${spec.name(lang)} - ${spec.reportTitle(lang)}');
     lines.add('${t('entries', lang)}: ${lat(entries.length)}');
     if (entries.isNotEmpty) {
-      lines.add('${t('history', lang)}: ${latDate(entries.first.date)} - ${latDate(entries.last.date)}');
+      lines.add('${t('history', lang)}: ${readableDate(entries.first.date, lang)} - ${readableDate(entries.last.date, lang)}');
     }
     for (final field in spec.logFields) {
       final numbers = entries
@@ -69,7 +69,7 @@ class ReportPage extends StatelessWidget {
     }
     lines.add('');
     for (final entry in entries.take(30)) {
-      final parts = <String>[latDate(entry.date)];
+      final parts = <String>[readableDate(entry.date, lang)];
       for (final field in spec.logFields) {
         final value = entry.values[field.key];
         if (value == null || value.toString().isEmpty) continue;

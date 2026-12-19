@@ -64,7 +64,9 @@ class ProgramPage extends StatelessWidget {
             ),
           ),
           for (var w = 0; w < spec.weeks.length; w++) ...[
-            SectionLabel('${t('week_n', lang)} ${lat(w + 1)}'),
+            // No section label here: every week title already opens with the
+            // week ("Week 6: the review"), so a label above it printed the week
+            // twice - "Week 6 - Week 6: the review".
             Card(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
@@ -74,7 +76,7 @@ class ProgramPage extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                       child: Text(spec.weeks[w].title(lang),
-                          style: Theme.of(context).textTheme.titleSmall),
+                          style: Theme.of(context).textTheme.titleMedium),
                     ),
                     // The stage the person is on is ticked in the Today card
                     // above. Listing the same steps again here with a second
@@ -270,7 +272,7 @@ class _TodayCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              '${t('week_n', lang)} ${lat(week + 1)} · ${spec.weeks[week].title(lang)}',
+              spec.weeks[week].title(lang),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 6),

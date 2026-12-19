@@ -7,7 +7,6 @@ import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../about/about_page.dart';
-import '../foods/foods_page.dart';
 import '../guide/guide_page.dart';
 import '../log/log_page.dart';
 import '../program/program_page.dart';
@@ -160,15 +159,6 @@ class HomePage extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => GuidePage(state: state)),
                   ),
                 ),
-                if (spec.foods.isNotEmpty)
-                  ListTile(
-                    leading: const Icon(Icons.local_dining_outlined),
-                    title: Text(spec.foodTitle(lang)),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => FoodsPage(state: state)),
-                    ),
-                  ),
                 if (spec.logFields.isNotEmpty)
                   ListTile(
                     leading: const Icon(Icons.edit_note_outlined),

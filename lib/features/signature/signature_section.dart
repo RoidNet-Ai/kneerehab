@@ -218,6 +218,9 @@ class SignatureSection extends StatelessWidget {
                           textAlign: TextAlign.end,
                           style: Theme.of(context).textTheme.bodySmall),
                     ),
+                    // The glyph sat against the frequency with no gap:
+                    // "1x daily" then the play arrow, reading as one word.
+                    const SizedBox(width: 10),
                     Icon(Icons.play_circle_outline, size: 20, color: scheme.primary),
                   ],
                 ),
