@@ -8,7 +8,7 @@ const AppSpec spec = AppSpec(
   nameEn: 'Knee & Hip Rehab Plan',
   nameAr: 'خطة تأهيل الركبة والورك',
   taglineEn: 'Twelve weeks from the ward to the stairs',
-  taglineAr: 'اثنا عشر أسبوعاً من القسم إلى الدرج',
+  taglineAr: 'اثنا عشر أسبوعاً من الكرسي إلى الدرج',
   seedColor: Color(0xFF3A6EA5),
   introEn: 'A week-by-week rehabilitation plan after knee or hip replacement, with the daily exercises, the walking targets, the swelling rules and the warning signs that mean call the surgical team.',
   introAr: 'خطة تأهيل أسبوعاً بأسبوع بعد تبديل الركبة أو الورك، مع التمارين اليومية وأهداف المشي وقواعد التورم والعلامات التي تعني اتصلي بالفريق الجراحي.',
