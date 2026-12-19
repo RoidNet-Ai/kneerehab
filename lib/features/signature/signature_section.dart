@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/arabic.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/state/app_state.dart';
 import '../session/session_player.dart';
@@ -178,7 +179,7 @@ class SignatureSection extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            Text('${lang == 'ar' ? 'الأسبوع' : 'Week'} ${lat(week + 1)}',
+            Text(lang == 'ar' ? 'الأسبوع ${arOrdinal(week + 1)}' : 'Week ${lat(week + 1)}',
                 style: Theme.of(context).textTheme.bodySmall),
           ],
         ),
