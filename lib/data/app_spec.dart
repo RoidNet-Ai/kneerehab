@@ -14,6 +14,7 @@ const AppSpec spec = AppSpec(
   introAr: 'خطة تأهيل أسبوعاً بأسبوع بعد تبديل الركبة أو الورك، مع التمارين اليومية وأهداف المشي وقواعد التورم والعلامات التي تعني اتصلي بالفريق الجراحي.',
   hasSignature: true,
   hasSound: false,
+  hasMedicines: false,
   signatureTitleEn: 'Your week, and whether it is working',
   signatureTitleAr: 'أسبوعك، وهل ينفع',
   reportTitleEn: 'Recovery record',
