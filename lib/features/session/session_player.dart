@@ -28,9 +28,10 @@ class SessionStep {
   String cue(bool ar) => ar ? cueAr : cueEn;
 }
 
-/// A guided session: one exercise at a time, a timer for the work, a rest, and
-/// a plain cue on screen for the whole of it. Built because the thing the
-/// exercise apps do well is walk you through the session, not list it.
+/// A guided session: one exercise at a time, a clock that counts the work as
+/// it happens, a rest, and the cue on screen for the whole of it. Built because
+/// the thing the exercise apps do well is walk you through the session, not
+/// list it.
 class SessionPlayer extends StatefulWidget {
   const SessionPlayer({
     super.key,
@@ -49,19 +50,14 @@ class SessionPlayer extends StatefulWidget {
 
 class _SessionPlayerState extends State<SessionPlayer> {
   int _index = 0;
-  int _left = 0;
+  int _elapsed = 0;
+  int _restLeft = 0;
   bool _running = false;
   bool _resting = false;
   Timer? _timer;
 
   bool get _ar => widget.arabic;
   SessionStep get _step => widget.steps[_index];
-
-  @override
-  void initState() {
-    super.initState();
-    _left = _step.seconds;
-  }
 
   @override
   void dispose() {
@@ -78,19 +74,21 @@ class _SessionPlayerState extends State<SessionPlayer> {
     setState(() => _running = true);
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) return;
-      if (_left > 1) {
-        setState(() => _left--);
+      if (_resting) {
+        if (_restLeft > 1) {
+          setState(() => _restLeft--);
+        } else {
+          _skipRest();
+        }
         return;
       }
-      t.cancel();
-      if (_resting) {
-        setState(() {
-          _resting = false;
-          _running = false;
-          _left = _step.seconds;
-        });
-      } else {
+      // The clock counts up from zero, so what is on screen is time spent, not
+      // a duration pretending to be a countdown. When it reaches the dose the
+      // exercise is over and the rest starts by itself.
+      if (_elapsed + 1 >= _step.seconds) {
         _advance();
+      } else {
+        setState(() => _elapsed++);
       }
     });
   }
@@ -104,7 +102,8 @@ class _SessionPlayerState extends State<SessionPlayer> {
     setState(() {
       _resting = true;
       _running = false;
-      _left = widget.restSeconds;
+      _restLeft = widget.restSeconds;
+      _elapsed = 0;
     });
   }
 
@@ -113,8 +112,9 @@ class _SessionPlayerState extends State<SessionPlayer> {
     setState(() {
       _resting = false;
       _index++;
-      _left = _step.seconds;
+      _elapsed = 0;
       _running = false;
+      _restLeft = 0;
     });
   }
 
@@ -125,11 +125,20 @@ class _SessionPlayerState extends State<SessionPlayer> {
     return '$m:$s';
   }
 
+  String _doseWithTime(bool ar) {
+    final seconds = _step.seconds;
+    final time = seconds >= 60
+        ? (ar ? '${seconds ~/ 60} دقيقة' : '${seconds ~/ 60} min')
+        : (ar ? '$seconds ثانية' : '$seconds s');
+    return '${_step.dose(ar)} · $time';
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final total = widget.steps.length;
-    final progress = (_index + (_resting ? 1 : 0)) / total;
+    final nextIndex = _index + 1;
+    final hasNext = nextIndex < total;
 
     return Scaffold(
       appBar: AppBar(
@@ -146,69 +155,87 @@ class _SessionPlayerState extends State<SessionPlayer> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              LinearProgressIndicator(value: progress.clamp(0, 1)),
+              LinearProgressIndicator(value: _index / total, minHeight: 6),
               const SizedBox(height: 8),
-              Text(
-                _ar
-                    ? 'التمرين ${_index + 1} من $total'
-                    : 'Exercise ${_index + 1} of $total',
-                style: Theme.of(context).textTheme.bodySmall,
+              Row(
+                children: [
+                  Text(
+                    _ar ? 'التمرين ${_index + 1} من $total' : 'Exercise ${_index + 1} of $total',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const Spacer(),
+                  Text(
+                    _resting
+                        ? (_ar ? 'راحة' : 'Rest')
+                        : (hasNext
+                            ? (_ar ? 'التالي: ${widget.steps[nextIndex].name(true)}'
+                                : 'Next: ${widget.steps[nextIndex].name(false)}')
+                            : (_ar ? 'الأخير في الجلسة' : 'Last in the session')),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
               ),
-              const SizedBox(height: 24),
-              Expanded(
-                child: Center(
-                  child: _resting
-                      ? Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.pause_circle_outline,
-                                size: 48, color: scheme.primary),
-                            const SizedBox(height: 12),
-                            Text(_ar ? 'راحة' : 'Rest',
-                                style: Theme.of(context).textTheme.headlineMedium),
-                            const SizedBox(height: 8),
-                            Text(
-                              _ar
-                                  ? 'قف، تنفّس، ولا تجلس في وضع واحد.'
-                                  : 'Stand up, breathe, do not sit still.',
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                          ],
-                        )
-                      : Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _step.name(_ar),
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.headlineSmall,
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              _step.dose(_ar),
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(color: scheme.primary),
-                            ),
-                            const SizedBox(height: 18),
-                            Text(
-                              _clock(_left),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayMedium
-                                  ?.copyWith(
-                                    fontFeatures: const [
-                                      FontFeature.tabularFigures()
-                                    ],
-                                  ),
-                            ),
-                          ],
-                        ),
+              const SizedBox(height: 20),
+              if (_resting) ...[
+                Text(_ar ? 'راحة' : 'Rest',
+                    style: Theme.of(context).textTheme.headlineMedium),
+                const SizedBox(height: 6),
+                Text(
+                  _ar
+                      ? 'قف، تنفّس، ولا تجلس في وضع واحد.'
+                      : 'Stand up, breathe, do not sit still.',
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
-              ),
+                const SizedBox(height: 16),
+                Text(
+                  _clock(_restLeft),
+                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        color: scheme.primary,
+                      ),
+                ),
+                Text(
+                  _ar ? 'ثانية حتى التمرين التالي' : 'seconds to the next exercise',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ] else ...[
+                Text(
+                  _step.name(_ar),
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _doseWithTime(_ar),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(color: scheme.primary),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  _clock(_elapsed),
+                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                        fontSize: 96,
+                        height: 1.05,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+                Text(
+                  _running
+                      ? (_ar ? 'الوقت الجاري' : 'time on this exercise')
+                      : (_ar ? 'الوقت يبدأ عند الضغط على ابدأ' : 'the clock starts when you press Start'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 10),
+                LinearProgressIndicator(
+                  value: _step.seconds == 0
+                      ? 0
+                      : (_elapsed / _step.seconds).clamp(0.0, 1.0),
+                  minHeight: 6,
+                ),
+              ],
+              const SizedBox(height: 18),
               if (!_resting)
                 Container(
                   padding: const EdgeInsets.all(14),
@@ -230,7 +257,7 @@ class _SessionPlayerState extends State<SessionPlayer> {
                     ],
                   ),
                 ),
-              const SizedBox(height: 16),
+              const Spacer(),
               if (_resting)
                 FilledButton(
                   onPressed: _skipRest,
@@ -245,7 +272,7 @@ class _SessionPlayerState extends State<SessionPlayer> {
                         icon: Icon(_running ? Icons.pause : Icons.play_arrow),
                         label: Text(_running
                             ? (_ar ? 'إيقاف مؤقت' : 'Pause')
-                            : (_left == _step.seconds
+                            : (_elapsed == 0
                                 ? (_ar ? 'ابدأ' : 'Start')
                                 : (_ar ? 'أكمل' : 'Resume'))),
                       ),

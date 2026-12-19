@@ -50,14 +50,14 @@ void main() {
 
     // The first exercise, with its dose and its cue, not the whole list.
     expect(find.text('Ankle pumps'), findsOneWidget);
-    expect(find.text('20 reps'), findsOneWidget);
+    expect(find.text('20 reps · 3 s'), findsOneWidget);
     expect(find.text('Move only the ankle.'), findsOneWidget);
     expect(find.text('Exercise 1 of 2'), findsOneWidget);
     expect(find.text('Heel slides'), findsNothing);
 
     await tester.tap(find.text('Done, next'));
     await tester.pump();
-    expect(find.text('Rest'), findsOneWidget);
+    expect(find.text('Rest'), findsWidgets);
 
     await tester.tap(find.text('Next exercise'));
     await tester.pump();
@@ -74,17 +74,20 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    expect(find.text('00:03'), findsOneWidget);
+    // The clock starts at zero, so the number on screen is time spent and not
+    // a duration dressed up as a countdown.
+    expect(find.text('00:00'), findsOneWidget);
+    expect(find.text('20 reps · 3 s'), findsOneWidget);
 
     await tester.tap(find.text('Start'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('00:02'), findsOneWidget);
+    expect(find.text('00:01'), findsOneWidget);
     expect(find.text('Move only the ankle.'), findsOneWidget);
 
     await tester.tap(find.text('Pause'));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('00:02'), findsOneWidget);
+    expect(find.text('00:01'), findsOneWidget);
   });
 
   testWidgets('the session reads in Arabic when the app is in Arabic', (tester) async {
@@ -93,6 +96,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('تحريك الكاحل'), findsOneWidget);
     expect(find.text('التمرين 1 من 2'), findsOneWidget);
-    expect(find.text('00:03'), findsOneWidget);
+    expect(find.text('00:00'), findsOneWidget);
   });
 }
