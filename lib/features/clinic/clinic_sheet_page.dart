@@ -386,8 +386,13 @@ class _RecordTable extends StatelessWidget {
       case 'walk':
       case 'bend':
         return 50;
+      case 'pain_before':
+      case 'pain_after':
+        // Wide enough for the header word: at 44 the header broke mid-word,
+        // "Befor" over "e", on the table that is the point of the screen.
+        return 54;
       default:
-        return 44;
+        return 48;
     }
   }
 
