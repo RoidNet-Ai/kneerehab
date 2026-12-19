@@ -167,7 +167,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Twelve weeks is not the end',
           titleAr: 'الثاني عشر ليس النهاية',
           bodyEn: 'Strength keeps improving for a year. The people who do best are the ones still doing the exercises at six months.',
-          bodyAr: 'القوة تتحسن سنة كاملة. الأفضل نتيجة هم من يستمرون في التمارين بعد ستة أشهر.',
+          bodyAr: 'القوة تتحسن سنة كاملة. أفضل النتائج تأتي ممن يستمرون في التمارين بعد ستة أشهر.',
           source: Source('NHS: knee replacement recovery', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
         ),
         Item(
@@ -399,7 +399,7 @@ const AppSpec spec = AppSpec(
         ),
         Item(
           titleEn: 'Work: desk at three to six weeks, manual later',
-          titleAr: 'العمل: مكتبي بعد ثلاثة إلى ستة وأسابيع واليدوي لاحقاً',
+          titleAr: 'العمل: مكتبي بعد ثلاثة إلى ستة أسابيع، واليدوي لاحقاً',
           bodyEn: 'A desk job is limited by sitting comfort and swelling; manual work by lifting and kneeling. Ask the surgeon for a fit note with specifics.',
           bodyAr: 'العمل المكتبي يحده الجلوس والتورم واليدوي يحده الرفع والركوع. اطلب من الجراح شهادة بتفاصيل.',
           source: Source('NHS: returning to work', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
@@ -438,7 +438,7 @@ const AppSpec spec = AppSpec(
   weeks: [
     Week(
       titleEn: 'Week 1: safety and circulation',
-      titleAr: 'الأسبوع 1: الأمان والدوران',
+      titleAr: 'الأسبوع الأول: الأمان والدوران',
       steps: [
         PlanStep('Ankle pumps twenty, three times a day', 'تحريك الكاحل عشرين مرة ثلاث مرات يومياً'),
         PlanStep('Stand and take a few steps with the frame', 'قف وخذ خطوات قليلة بالمشاية'),
@@ -447,7 +447,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 2: the wound',
-      titleAr: 'الأسبوع 2: الجرح',
+      titleAr: 'الأسبوع الثاني: الجرح',
       steps: [
         PlanStep('Check the wound daily for redness or discharge', 'افحص الجرح يومياً بحثاً عن احمرار أو إفرازات'),
         PlanStep('Quadriceps squeezes ten, three times a day', 'ضغط الفخذ عشر مرات ثلاث مرات يومياً'),
@@ -456,7 +456,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 3: bend begins',
-      titleAr: 'الأسبوع 3: يبدأ الثني',
+      titleAr: 'الأسبوع الثالث: يبدأ الثني',
       steps: [
         PlanStep('Heel slides, ten holds', 'سحب الكعب عشر مرات'),
         PlanStep('Sit to stand ten times', 'الجلوس والوقوف عشر مرات'),
@@ -465,7 +465,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 4: confidence outside',
-      titleAr: 'الأسبوع 4: ثقة في الخارج',
+      titleAr: 'الأسبوع الرابع: ثقة في الخارج',
       steps: [
         PlanStep('Two short walks outside daily', 'مشيتان قصيرتان خارجاً يومياً'),
         PlanStep('Straight leg raises ten, twice', 'رفع الساق المستقيمة عشر مرات مرتين'),
@@ -474,7 +474,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 5: stairs',
-      titleAr: 'الأسبوع 5: الدرج',
+      titleAr: 'الأسبوع الخامس: الدرج',
       steps: [
         PlanStep('Practise one stair at a time with a rail', 'تدرب على درجة واحدة في كل مرة بدرابزين'),
         PlanStep('Heel slides to ninety degrees', 'سحب الكعب إلى تسعين درجة'),
@@ -483,7 +483,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 6: the review',
-      titleAr: 'الأسبوع 6: المراجعة',
+      titleAr: 'الأسبوع السادس: المراجعة',
       steps: [
         PlanStep('Attend the follow-up appointment', 'احضر موعد المتابعة'),
         PlanStep('Ask about driving and returning to work', 'اسأل عن القيادة والعودة للعمل'),
@@ -492,7 +492,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 7: add resistance',
-      titleAr: 'الأسبوع 7: أضف مقاومة',
+      titleAr: 'الأسبوع السابع: أضف مقاومة',
       steps: [
         PlanStep('Add a band to the sit-to-stand', 'أضف شريطاً لتمرين الجلوس والوقوف'),
         PlanStep('Walk fifteen minutes continuously', 'امش خمس عشرة دقيقة متواصلة'),
@@ -501,7 +501,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 8: endurance',
-      titleAr: 'الأسبوع 8: التحمل',
+      titleAr: 'الأسبوع الثامن: التحمل',
       steps: [
         PlanStep('Walk twenty minutes, four days', 'امش عشرين دقيقة أربعة أيام'),
         PlanStep('Single-leg stand at the kitchen counter', 'قف على ساق واحدة عند الطاولة'),
@@ -510,7 +510,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 9: balance',
-      titleAr: 'الأسبوع 9: التوازن',
+      titleAr: 'الأسبوع التاسع: التوازن',
       steps: [
         PlanStep('Stand on one leg ten seconds, both sides', 'قف على ساق عشر ثوان لكل جهة'),
         PlanStep('Walk on uneven ground with care', 'امش على أرض غير مستوية بحذر'),
@@ -519,7 +519,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 10: strength',
-      titleAr: 'الأسبوع 10: القوة',
+      titleAr: 'الأسبوع العاشر: القوة',
       steps: [
         PlanStep('Two resistance sessions this week', 'جلستان مقاومة هذا الأسبوع'),
         PlanStep('Climb a full flight of stairs daily', 'اصعد طابقاً كاملاً يومياً'),
@@ -528,7 +528,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 11: return to life',
-      titleAr: 'الأسبوع 11: عودة للحياة',
+      titleAr: 'الأسبوع الحادي عشر: عودة للحياة',
       steps: [
         PlanStep('Try the activity you miss, in moderation', 'جرّب النشاط الذي تفتقده باعتدال'),
         PlanStep('Keep the exercises on the days you feel well', 'حافظ على التمارين في الأيام الجيدة'),
@@ -537,7 +537,7 @@ const AppSpec spec = AppSpec(
     ),
     Week(
       titleEn: 'Week 12: the long game',
-      titleAr: 'الأسبوع 12: اللعبة الطويلة',
+      titleAr: 'الأسبوع الثاني عشر: اللعبة الطويلة',
       steps: [
         PlanStep('Read the twelve-week summary', 'اقرأ ملخص الاثني عشر أسبوعاً'),
         PlanStep('Keep two strength sessions a week for a year', 'أبقِ جلستي قوة أسبوعياً لسنة'),
