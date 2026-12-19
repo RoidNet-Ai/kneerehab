@@ -22,7 +22,7 @@ The warning signs are separate and blunt: calf pain or swelling, chest pain or b
 
 Log pain, swelling, minutes walked and knee bend. The summary is one page for the follow-up appointment.
 
-Works offline. No account, no cloud, no analytics, no ads. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on the phone. The free version shows one non-personalised banner ad, and Pro removes it. English and Arabic with full right-to-left layout.
 
 This is a general plan and a record, not a medical device, and it does not replace your surgeon or physiotherapist.
 
@@ -46,7 +46,7 @@ Full description:
 
 سجّل الألم والتورم ودقائق المشي وثني الركبة. والملخص صفحة واحدة لموعد المتابعة.
 
-يعمل دون إنترنت. لا حساب ولا سحابة ولا تحليلات ولا إعلانات. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. النسخة المجانية تعرض إعلاناً واحداً غير مخصص، وبرو تزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
 هذه خطة عامة وسجل وليست جهازاً طبياً ولا تستبدل جراحك أو أخصائي العلاج الطبيعي.
 
@@ -63,4 +63,4 @@ Full description:
 
 ## Store declarations
 
-Health declaration: rehabilitation information and a personal record, no diagnosis, no individual advice. Data safety: all data on device. Ads: none. Privacy policy required before upload.
+Health declaration: rehabilitation information and a personal record, no diagnosis, no individual advice. Data safety: all data on device. Ads: one non-personalised banner, no tracking and no ATT prompt; one lifetime in-app purchase (Pro) removes it and adds the appointment sheet. Privacy policy required before upload.
