@@ -173,12 +173,7 @@ class SignatureSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(
-              child: Text(
-                lang == 'ar' ? 'وصفة الأسبوع' : "This week's prescription",
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
+            const Spacer(),
             Text(lang == 'ar' ? 'الأسبوع ${arOrdinal(week + 1)}' : 'Week ${lat(week + 1)}',
                 style: Theme.of(context).textTheme.bodySmall),
           ],
