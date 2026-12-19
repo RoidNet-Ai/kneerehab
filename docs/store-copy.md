@@ -17,7 +17,7 @@ It starts before the operation, because prehabilitation shortens the stay: stren
 
 Then the daily set, with the reason for each: ankle pumps for circulation and clot prevention, quadriceps squeezes to get the leg straight, heel slides for bend, sit to stand for the stairs, and the hip precautions that prevent dislocation.
 
-The programme walks from the first days on the ward to strength and endurance at twelve weeks, and it explains what each stage is for: the wound and swelling in weeks one and two, ninety degrees of bend by week six, resistance and walking distance after that.
+The program walks from the first days on the ward to strength and endurance at twelve weeks, and it explains what each stage is for: the wound and swelling in weeks one and two, ninety degrees of bend by week six, resistance and walking distance after that.
 
 The warning signs are separate and blunt: calf pain or swelling, chest pain or breathlessness, fever with a hot wound, and a hip that gives way.
 

@@ -1,6 +1,6 @@
 # kneerehab
 
-Twelve-week knee and hip replacement recovery programme: daily exercises, walking targets, swelling and pain log, and the signs that need the surgical team.
+Twelve-week knee and hip replacement recovery program: daily exercises, walking targets, swelling and pain log, and the signs that need the surgical team.
 
 - Package: `com.roidnet.kneerehab`
 - Name: Knee & Hip Rehab Plan / خطة تأهيل الركبة والورك

@@ -17,11 +17,12 @@ const AppSpec spec = AppSpec(
   hasMedicines: false,
   proHeadlineEn: 'No ads, and one page for the physiotherapist.',
   proHeadlineAr: 'بلا إعلانات، وصفحة واحدة لأخصائي العلاج الطبيعي.',
-  sheetIntroEn: 'The sessions you completed, the pain you scored, and the week of the programme.',
+  sheetIntroEn: 'The sessions you completed, the pain you scored, and the week of the program.',
   sheetIntroAr: 'الجلسات التي أكملتها، والألم الذي سجلته، وأسبوع البرنامج.',
+  feminine: false,
   proBenefitsEn: [
     'Your sessions and pain scores on one sheet',
-    'The full programme record',
+    'The full program record',
   ],
   proBenefitsAr: [
     'جلساتك ودرجات الألم في ورقة واحدة',
