@@ -16,7 +16,7 @@ APP = {
     "palette": dict(primary="#3A5A8C", paper="#F4F6F9", accent="#1F6F5C", ink="#171A1F"),
     "motif": "list",
     "captures_dir": "store/captures",
-    "captures_commit": None,
+    "captures_commit": "cdf70be",
 }
 
 # capture, offset (en, ar), caption en, caption ar, card height (en, ar)
@@ -24,15 +24,15 @@ APPLE = [
     # The app bar is cropped: the frame prints the app's name itself, and the
     # tagline repeats what the caption already says.
     ("today", (258, 320), "A plan that adjusts to what you log",
-                         "خطة تتغيّر بحسب ما تسجّلينه", (1500, 2082)),
+                         "خطة تتغيّر بحسب ما تسجّلينه", (1533, 2082)),
     ("home_week", (840, 690), "Five weeks behind you, the sixth in hand",
-                               "خمسة أسابيع خلفك، والسادس بين يديك", (1435, 1441)),
+                               "خمسة أسابيع خلفك، والسادس بين يديك", (1362, 1441)),
     ("log", (399, 351), "Pain, swelling, minutes walked, knee bend",
-                       "الألم والتورم ودقائق المشي وثني الركبة", (1904, 1955)),
+                       "الألم والتورم ودقائق المشي وثني الركبة", (1920, 2019)),
     ("program", (210, 207), "The plan moves when your numbers do",
                           "الخطة تتقدّم حين تتغيّر أرقامك", (1470, 1400)),
     ("guide", (360, 360), "The answers, before you need them",
-                         "الأجوبة قبل أن تحتاجها", (2040, 1990)),
+                         "الأجوبة قبل أن تحتاجها", (2106, 2114)),
 ]
 
 # The Play canvas is smaller, so the card is shorter and the same offsets do not
