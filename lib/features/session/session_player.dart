@@ -1,0 +1,273 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+
+/// One exercise inside a guided session: what it is called, the dose, the one
+/// cue that keeps it safe, and how long the person spends on it.
+class SessionStep {
+  const SessionStep({
+    required this.nameEn,
+    required this.nameAr,
+    required this.doseEn,
+    required this.doseAr,
+    required this.cueEn,
+    required this.cueAr,
+    required this.seconds,
+  });
+
+  final String nameEn;
+  final String nameAr;
+  final String doseEn;
+  final String doseAr;
+  final String cueEn;
+  final String cueAr;
+  final int seconds;
+
+  String name(bool ar) => ar ? nameAr : nameEn;
+  String dose(bool ar) => ar ? doseAr : doseEn;
+  String cue(bool ar) => ar ? cueAr : cueEn;
+}
+
+/// A guided session: one exercise at a time, a timer for the work, a rest, and
+/// a plain cue on screen for the whole of it. Built because the thing the
+/// exercise apps do well is walk you through the session, not list it.
+class SessionPlayer extends StatefulWidget {
+  const SessionPlayer({
+    super.key,
+    required this.steps,
+    required this.arabic,
+    this.restSeconds = 30,
+  });
+
+  final List<SessionStep> steps;
+  final bool arabic;
+  final int restSeconds;
+
+  @override
+  State<SessionPlayer> createState() => _SessionPlayerState();
+}
+
+class _SessionPlayerState extends State<SessionPlayer> {
+  int _index = 0;
+  int _left = 0;
+  bool _running = false;
+  bool _resting = false;
+  Timer? _timer;
+
+  bool get _ar => widget.arabic;
+  SessionStep get _step => widget.steps[_index];
+
+  @override
+  void initState() {
+    super.initState();
+    _left = _step.seconds;
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _toggle() {
+    if (_running) {
+      _timer?.cancel();
+      setState(() => _running = false);
+      return;
+    }
+    setState(() => _running = true);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return;
+      if (_left > 1) {
+        setState(() => _left--);
+        return;
+      }
+      t.cancel();
+      if (_resting) {
+        setState(() {
+          _resting = false;
+          _running = false;
+          _left = _step.seconds;
+        });
+      } else {
+        _advance();
+      }
+    });
+  }
+
+  void _advance() {
+    _timer?.cancel();
+    if (_index + 1 >= widget.steps.length) {
+      Navigator.of(context).pop(true);
+      return;
+    }
+    setState(() {
+      _resting = true;
+      _running = false;
+      _left = widget.restSeconds;
+    });
+  }
+
+  void _skipRest() {
+    _timer?.cancel();
+    setState(() {
+      _resting = false;
+      _index++;
+      _left = _step.seconds;
+      _running = false;
+    });
+  }
+
+  String _clock(int seconds) {
+    final m = (seconds ~/ 60).toString().padLeft(2, '0');
+    final s = (seconds % 60).toString().padLeft(2, '0');
+    // Latin digits in both languages, as everywhere else in these apps.
+    return '$m:$s';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final total = widget.steps.length;
+    final progress = (_index + (_resting ? 1 : 0)) / total;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_ar ? 'الجلسة' : 'Session'),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          tooltip: _ar ? 'إغلاق' : 'Close',
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LinearProgressIndicator(value: progress.clamp(0, 1)),
+              const SizedBox(height: 8),
+              Text(
+                _ar
+                    ? 'التمرين ${_index + 1} من $total'
+                    : 'Exercise ${_index + 1} of $total',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 24),
+              Expanded(
+                child: Center(
+                  child: _resting
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.pause_circle_outline,
+                                size: 48, color: scheme.primary),
+                            const SizedBox(height: 12),
+                            Text(_ar ? 'راحة' : 'Rest',
+                                style: Theme.of(context).textTheme.headlineMedium),
+                            const SizedBox(height: 8),
+                            Text(
+                              _ar
+                                  ? 'قف، تنفّس، ولا تجلس في وضع واحد.'
+                                  : 'Stand up, breathe, do not sit still.',
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ],
+                        )
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              _step.name(_ar),
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _step.dose(_ar),
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(color: scheme.primary),
+                            ),
+                            const SizedBox(height: 18),
+                            Text(
+                              _clock(_left),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displayMedium
+                                  ?.copyWith(
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures()
+                                    ],
+                                  ),
+                            ),
+                          ],
+                        ),
+                ),
+              ),
+              if (!_resting)
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: scheme.primaryContainer.withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.info_outline, size: 20, color: scheme.primary),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          _step.cue(_ar),
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 16),
+              if (_resting)
+                FilledButton(
+                  onPressed: _skipRest,
+                  child: Text(_ar ? 'التمرين التالي' : 'Next exercise'),
+                )
+              else
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: _toggle,
+                        icon: Icon(_running ? Icons.pause : Icons.play_arrow),
+                        label: Text(_running
+                            ? (_ar ? 'إيقاف مؤقت' : 'Pause')
+                            : (_left == _step.seconds
+                                ? (_ar ? 'ابدأ' : 'Start')
+                                : (_ar ? 'أكمل' : 'Resume'))),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _advance,
+                        child: Text(_ar ? 'تم، التالي' : 'Done, next'),
+                      ),
+                    ),
+                  ],
+                ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: Text(_ar ? 'إنهاء الجلسة' : 'End the session'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
