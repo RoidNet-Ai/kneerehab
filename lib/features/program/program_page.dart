@@ -64,6 +64,10 @@ class ProgramPage extends StatelessWidget {
             ),
           ),
           for (var w = 0; w < spec.weeks.length; w++) ...[
+            // The section label used to hold the space between weeks. Without
+            // it the cards ran together into one continuous band, which made
+            // an eight-week programme read as one list.
+            const SizedBox(height: 14),
             // No section label here: every week title already opens with the
             // week ("Week 6: the review"), so a label above it printed the week
             // twice - "Week 6 - Week 6: the review".
