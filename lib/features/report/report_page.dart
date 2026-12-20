@@ -21,14 +21,28 @@ class ReportPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: SelectableText(lines.join('\n'),
-                  style: const TextStyle(height: 1.6)),
+          if (entries.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Text(
+                  lang == 'ar'
+                      ? 'لا تسجيلات بعد. سجّل يوماً من شاشة السجل، وسيظهر هنا ملخص تعافيك.'
+                      : 'Nothing recorded yet. Log a day from the log screen and your recovery summary appears here.',
+                  style: const TextStyle(height: 1.6),
+                ),
+              ),
+            )
+          else
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: SelectableText(lines.join('\n'),
+                    style: const TextStyle(height: 1.6)),
+              ),
             ),
-          ),
           const SizedBox(height: 12),
+          if (entries.isNotEmpty)
           FilledButton.tonalIcon(
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: lines.join('\n')));
@@ -52,10 +66,10 @@ class ReportPage extends StatelessWidget {
   List<String> _buildLines(List<LogEntry> entries, String lang) {
     final lines = <String>[];
     lines.add('${spec.name(lang)} - ${spec.reportTitle(lang)}');
-    lines.add('${t('entries', lang)}: ${lat(entries.length)}');
-    if (entries.isNotEmpty) {
-      lines.add('${t('history', lang)}: ${readableDate(entries.first.date, lang)} - ${readableDate(entries.last.date, lang)}');
-    }
+    if (entries.isEmpty) return lines;
+    // The header names the span the report covers rather than a bare count.
+    lines.add('${lat(entries.length)} ${t('entries', lang)}: '
+        '${readableDate(entries.last.date, lang)} - ${readableDate(entries.first.date, lang)}');
     for (final field in spec.logFields) {
       final numbers = entries
           .map((entry) => entry.values[field.key])
