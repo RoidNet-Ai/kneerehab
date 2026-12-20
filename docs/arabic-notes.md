@@ -17,8 +17,7 @@ Everything else. Treat the absence of findings here as an absence of reading, no
 
 ## How much was looked at
 
-313 pairs were extracted and compared against their English, out of
-492 Arabic strings in this repo - about 64%. Everything outside the
-pair set was not read at all. Inside it, the strings in the sections above are
-the ones that failed a check; the rest passed a comparison against their
-English, which is not the same as a full review by a reader.
+313 pairs were extracted into the review set, out of 492 Arabic strings
+in this repo - about 64%. One string was read against its English and
+changed; the other 312 were not read. Nothing outside the pair set was
+read. This repo is a sample, and the file says so at the top too.
