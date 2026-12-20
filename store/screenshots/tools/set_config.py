@@ -34,7 +34,7 @@ APP = {
     "palette": dict(primary="#3A6EA5", paper="#F7F8FA", accent="#2C5580", ink="#14202B"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "7e6ead4",
+    "captures_commit": "3f9430e",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -82,7 +82,19 @@ FRAMES = [
         cap_en="Where the guidance comes from, and where the app stops",
         cap_ar="من أين جاء الإرشاد، وأين يتوقف التطبيق",
     ),
-    # Play carries the home screen's lower half: the progress through the
+    # Play carries the home screen's upper half: the week the person is in, the
+    # session button, the three exercises of the day with their doses, the answer
+    # to "are the sessions helping" read off the logged pain, and the week card
+    # under it. The week card names the week once now, so the frame can carry it.
+    dict(
+        capture="home",
+        stores=("play",),
+        offset={"play": (160, 160)},
+        bottom={"play": (1640, 1640)},
+        cap_en="Today's session, and what your logged pain says",
+        cap_ar="جلسة اليوم، وما يقوله الألم الذي سجّلته",
+    ),
+    # Play also carries the home screen's lower half: the progress through the
     # programme and the quick actions. Not the upper half: the next card's own
     # header repeats the week name, and a frame does not show a screen twice.
     dict(

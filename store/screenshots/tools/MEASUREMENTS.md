@@ -54,12 +54,13 @@ supposed to keep out.
   clean band on a 1900 dp surface is at row 4140, and the shortest App Store card
   needs 1700 rows above its bottom cut. The log screen carries the numbers
   instead, which is what the store copy promises anyway.
-- **The home screen has no App Store frame, and its Play frame starts below the
-  session card.** At 844 dp its useful half is 1130 rows, short of the 1700-row
-  App Store floor. The upper half is not used at all: the card under the red-flag
-  card prints the week name twice (`Week 6 · Week 6: the review`), and a frame
-  does not show a screen that repeats itself. That is a copy defect in the app,
-  reported rather than worked around.
+- **The home screen has no App Store frame.** At 844 dp the largest clean crop of
+  its upper half is 1480 rows, short of the 1700-row App Store floor, so Play
+  carries it and App Store starts at the log.
+- **The week card under the session card used to name the week twice**
+  (`Week 6 · Week 6: the review`). The header prefixed the number to a title that
+  already opened with the week; it prints the title alone now, which is what lets
+  the Play home frame end in the paper under the session card.
 - **The clinic sheet is not in the set.** It renders as the Pro lock - "this
   sheet is part of Pro" with an upgrade button - and its copy carries the word
   مجاناً. A locked teaser is not the app doing its job, and the no-free rule
@@ -78,12 +79,13 @@ Rows are capture rows; `(en, ar)` where the two languages differ.
 | 2 | apple | program | 168 | 2325 / 2240 | 2157 / 2072 | 49 / 33 above, 26 / 21 below |
 | 3 | apple | guide   | 160 | 1864 / 1862 | 1704 / 1702 | 54 / 35 above, 13 / 15 below |
 | 4 | apple | about   | 160 | 2200 / 2250 | 2040 / 2090 | 54 / 34 above, 54 / 55 below |
-| 1 | play  | home_b  | 320 | 1760 | 1440 | 23 above, 36 / 27 below |
-| 2 | play  | section_open | 160 | 1660 | 1500 | 41 / 35 above, paper to the end |
-| 3 | play  | program | 168 | 1600 / 1545 | 1432 / 1377 | 49 / 33 above, 25 / 26 below |
-| 4 | play  | guide   | 160 | 1770 / 1760 | 1610 / 1600 | 54 / 35 above, 26 / 40 below |
-| 5 | play  | about   | 160 | 1780 / 1600 | 1620 / 1440 | 54 / 34 above, 39 / 33 below |
+| 1 | play  | home    | 160 | 1640 | 1480 | 41 / 35 above, 21 / 26 below |
+| 2 | play  | home_b  | 320 | 1760 | 1440 | 23 above, 36 / 27 below |
+| 3 | play  | section_open | 160 | 1660 | 1500 | 41 / 35 above, paper to the end |
+| 4 | play  | program | 168 | 1600 / 1545 | 1432 / 1377 | 49 / 33 above, 25 / 26 below |
+| 5 | play  | guide   | 160 | 1770 / 1760 | 1610 / 1600 | 54 / 35 above, 26 / 40 below |
+| 6 | play  | about   | 160 | 1780 / 1600 | 1620 / 1440 | 54 / 34 above, 39 / 33 below |
 
-Every one of the eighteen frames was opened and looked at after it was built, in
+Every one of the twenty frames was opened and looked at after it was built, in
 both languages, and the Arabic ones were read right to left for the caption, the
 app bar and the order of the rows.
