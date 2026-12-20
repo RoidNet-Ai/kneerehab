@@ -110,9 +110,14 @@ const Map<String, Map<String, String>> uiStrings = {
   // Billing.isPro. The log is free by promise, not by accident, and the
   // appointment sheet is the only screen the purchase opens. If that changes,
   // this copy has to change in the same commit.
+  // The Arabic said the sheet's name again under the app bar that already
+  // carries it: "ورقة الموعد" over "ورقة الموعد جزء من برو". The English reads
+  // as a sentence because it has an article to lean on; Arabic does not, so
+  // the name repeated verbatim. "هذه الورقة" points at it instead of naming it
+  // a second time, and still says which sheet is meant.
   'sheet_locked_title': {
     'en': 'The appointment sheet is part of Pro',
-    'ar': 'ورقة الموعد جزء من برو'
+    'ar': 'هذه الورقة جزء من برو'
   },
   'sheet_locked_body': {
     'en': 'Everything you have logged stays free and stays on this phone. The sheet takes that record and lays it out for a consultation: dates, values, medicines and the questions worth asking.',

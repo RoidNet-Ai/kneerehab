@@ -397,7 +397,13 @@ class _WeekCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    _weekHeading(lang, weekIndex, week.title(lang)),
+                    // The title names its own week, in the form each
+                    // language writes it: "Week 6: the review",
+                    // "الأسبوع السادس: المراجعة". A label built from the
+                    // number cannot match the Arabic ordinal, so the card
+                    // printed "الأسبوع 6 · الأسبوع السادس: المراجعة" - the
+                    // week twice, in the language the app opens in.
+                    week.title(lang),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -433,13 +439,3 @@ class _WeekCard extends StatelessWidget {
   }
 }
 
-/// The week card's heading. A spec that already titles its week "Week 2:
-/// feeding rhythm" gets no second "Week 2 \u00b7" in front of it: the card read
-/// "Week 2 \u00b7 Week 2: feeding rhythm", which nobody sees in the code and
-/// everybody sees in a store frame.
-String _weekHeading(String lang, int index, String title) {
-  final label = lang == 'ar' ? '\u0627\u0644\u0623\u0633\u0628\u0648\u0639' : 'Week';
-  final numbered = '$label ${lat(index + 1)}';
-  if (title.startsWith(numbered)) return title;
-  return '$numbered \u00b7 $title';
-}
