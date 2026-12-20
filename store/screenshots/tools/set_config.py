@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""The Knee & Hip Rehab Plan store set, frame by frame.
+
+Every frame is a real capture from store/captures, written by the app's own
+widget test (test/store_shots_test.dart) at the head named in captures_commit.
+Nothing here draws an app screen: a missing capture stops the build.
+
+`offset` and `bottom` are rows of the capture itself: the frame opens at
+`offset` and stops at `bottom`, cropped with PIL before the card is built.
+Both are per store and per language, and every number was measured on this
+app's own captures rather than copied from another app:
+
+  - A cut only lands where the nearest ink is at least 13 rows away, measured
+    up and down from the cut row, on both edges. The test that produces those
+    numbers is written up in MEASUREMENTS.md.
+  - That rule is why the report screen has no frame in either store: its cards
+    run from the top of the page to the bottom with no blank band between them,
+    so a crop can only end inside a card. The log screen carries the numbers
+    instead, which is what the store copy promises anyway.
+  - The App Store card is taller than the Play one, so a screen can be
+    frameable in one store and not the other. The home screen is the case here:
+    at 844 dp its useful half is 1130 rows, which fills a Play card and is
+    short of the 1700-row App Store floor.
+
+The captures are seeded by the harness: sixteen days of a knee recovery with
+the pain settling from six to two, the swelling coming down with it, the walk
+going from ten minutes to thirty-five, the bend opening from 70 to 105 degrees,
+and the first eight steps of the programme ticked.
+"""
+
+APP = {
+    "name_en": "Knee & Hip Rehab Plan",
+    "name_ar": "خطة تأهيل الركبة والورك",
+    "palette": dict(primary="#3A6EA5", paper="#F7F8FA", accent="#2C5580", ink="#14202B"),
+    "motif": "checklist",
+    "captures_dir": "store/captures",
+    "captures_commit": "7e6ead4",
+}
+
+# One entry per frame. capture/offset/bottom take either one value or a dict
+# keyed by store, and any of them can be a (en, ar) pair for the two languages.
+FRAMES = [
+    # The log: the form filled the way a person fills it - pain before and after
+    # the session, the swelling, the walk, the bend, and what was hard - with
+    # the sixteen days of history under it. App Store only: the form and the
+    # first history rows are taller than a Play card.
+    dict(
+        capture="log",
+        stores=("apple",),
+        offset={"apple": (168, 168)},
+        bottom={"apple": (2320, 2320)},
+        cap_en="Pain, swelling and bend, recorded session by session",
+        cap_ar="الألم والتورم وثني الركبة، جلسة بجلسة",
+    ),
+    # The programme, week by week, with the first eight steps ticked off. The
+    # crop opens under the app bar and closes in the paper past the last week
+    # card on the page.
+    dict(
+        capture="program",
+        stores=("apple",),
+        offset={"apple": (168, 168)},
+        bottom={"apple": (2325, 2240)},
+        cap_en="Twelve weeks, and the step for today",
+        cap_ar="اثنا عشر أسبوعاً، وخطوة اليوم",
+    ),
+    # The guide's sections, each opening into what the guidance actually says.
+    dict(
+        capture="guide",
+        stores=("apple",),
+        offset={"apple": (160, 160)},
+        bottom={"apple": (1864, 1862)},
+        cap_en="The guidance behind every exercise, section by section",
+        cap_ar="الإرشاد وراء كل تمرين، قسماً بقسم",
+    ),
+    # The sources and what the app is not. The disclaimer is the point of the
+    # frame: a rehab app that does not say where it stops is a liability.
+    dict(
+        capture="about",
+        stores=("apple",),
+        offset={"apple": (160, 160)},
+        bottom={"apple": (2200, 2250)},
+        cap_en="Where the guidance comes from, and where the app stops",
+        cap_ar="من أين جاء الإرشاد، وأين يتوقف التطبيق",
+    ),
+    # Play carries the home screen's lower half: the progress through the
+    # programme and the quick actions. Not the upper half: the next card's own
+    # header repeats the week name, and a frame does not show a screen twice.
+    dict(
+        capture="home_b",
+        stores=("play",),
+        offset={"play": (320, 320)},
+        bottom={"play": (1760, 1760)},
+        cap_en="Your progress, and the guide and report one tap away",
+        cap_ar="تقدمك، والدليل والتقرير على بعد لمسة",
+    ),
+    # One section of the guide with its first item opened, so the frame shows
+    # the guidance itself, the body under it and the source it came from.
+    dict(
+        capture="section_open",
+        stores=("play",),
+        offset={"play": (160, 160)},
+        bottom={"play": (1660, 1660)},
+        cap_en="Every instruction with the guidance behind it",
+        cap_ar="كل تعليم ومعه الإرشاد الذي جاء منه",
+    ),
+    # The programme's week cards and the progression decision, in Play's card.
+    dict(
+        capture="program",
+        stores=("play",),
+        offset={"play": (168, 168)},
+        bottom={"play": (1600, 1545)},
+        cap_en="Every week's steps, ticked as they are done",
+        cap_ar="خطوات كل أسبوع تُعلَّم أولاً بأول",
+    ),
+    # The guide, in Play's card.
+    dict(
+        capture="guide",
+        stores=("play",),
+        offset={"play": (160, 160)},
+        bottom={"play": (1770, 1760)},
+        cap_en="Hip precautions, the daily set and the warning signs",
+        cap_ar="احتياطات الورك والتمارين اليومية والعلامات التحذيرية",
+    ),
+    # The sources, in Play's card.
+    dict(
+        capture="about",
+        stores=("play",),
+        offset={"play": (160, 160)},
+        bottom={"play": (1780, 1600)},
+        cap_en="Built on NHS recovery guidance",
+        cap_ar="مبني على إرشادات هيئة الصحة البريطانية",
+    ),
+]
+
+SEARCH = {
+    # The graphic's phone is 1926 canvas rows tall, so the visible window is the
+    # crop itself: opening in the paper under the app bar and closing in the
+    # paper past the last history row.
+    "capture": "log",
+    "offset": (168, 168),
+    "bottom": 2090,
+    "claim_en": "One record of every session",
+    "claim_ar": "سجل واحد لكل جلسة",
+    "phone_top": 870,
+    "headline_size": 104,
+}
+FEATURE = {
+    "device": False,
+    "capture": "home_b",
+    "offset": 145,
+    "bottom": 1760,
+    "promise_en": "Twelve weeks from the ward to the stairs",
+    "promise_ar": "اثنا عشر أسبوعاً من الكرسي إلى الدرج",
+    "sub_en": "A staged plan, the pain it reads, and the signs to stop for",
+    "sub_ar": "خطة متدرجة، والألم الذي تقرأه، والعلامات التي تتوقف عندها",
+}
