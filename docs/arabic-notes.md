@@ -14,3 +14,11 @@ This repo was **sampled, not read end to end**. The sample-entry line and the la
 ## Not read
 
 Everything else. Treat the absence of findings here as an absence of reading, not as a clean bill.
+
+## How much was looked at
+
+313 pairs were extracted and compared against their English, out of
+492 Arabic strings in this repo - about 64%. Everything outside the
+pair set was not read at all. Inside it, the strings in the sections above are
+the ones that failed a check; the rest passed a comparison against their
+English, which is not the same as a full review by a reader.
