@@ -4,6 +4,9 @@ import '../../data/app_spec.dart';
 /// UI chrome strings. Content lives in data/content.dart; this file only holds
 /// the labels the screens share. Every key must exist in both languages, and
 /// the content test enforces that.
+/// UI chrome strings. Content lives in data/content.dart; this file only holds
+/// the labels the screens share. Every key must exist in both languages, and
+/// the content test enforces that.
 const Map<String, Map<String, String>> uiStrings = {
   'app_language': {'en': 'Language', 'ar': 'اللغة'},
   'english': {'en': 'English', 'ar': 'الإنجليزية'},
@@ -18,7 +21,6 @@ const Map<String, Map<String, String>> uiStrings = {
   'sources': {'en': 'Sources', 'ar': 'المصادر'},
   'disclaimer': {'en': 'Important', 'ar': 'تنبيه مهم'},
   'start_here': {'en': 'Start here', 'ar': 'ابدأ من هنا'},
-  'start_here_f': {'en': 'Start here', 'ar': 'ابدئي من هنا'},
   'your_progress': {'en': 'Your progress', 'ar': 'تقدمك'},
   'example_title': {'en': 'This is an example', 'ar': 'هذا مثال'},
   'example_body': {
@@ -74,12 +76,6 @@ const Map<String, Map<String, String>> uiStrings = {
   'average': {'en': 'average', 'ar': 'المتوسط'},
   'steps_word': {'en': 'steps', 'ar': 'خطوة'},
   'pick_date': {'en': 'Set the start date', 'ar': 'حدد تاريخ البداية'},
-  'pick_date_f': {'en': 'Set the start date', 'ar': 'حددي تاريخ البداية'},
-  'example_clear_f': {'en': 'Clear the example', 'ar': 'امسحي المثال'},
-  'add_entry_f': {'en': 'Add entry', 'ar': 'أضيفي تسجيلاً'},
-  'read_more_f': {'en': 'Read more', 'ar': 'اقرئي المزيد'},
-  'share_report_f': {'en': 'Share summary', 'ar': 'شاركي الملخص'},
-  'open_source_f': {'en': 'Open source', 'ar': 'افتحي المصدر'},
   'of_word': {'en': 'of', 'ar': 'من'},
   'pro_title': {'en': 'Pro', 'ar': 'برو'},
   'pro_body': {
@@ -109,6 +105,11 @@ const Map<String, Map<String, String>> uiStrings = {
   'sheet_medicines': {'en': 'Medicines and their rules', 'ar': 'الأدوية وقواعدها'},
   'sheet_record': {'en': 'Record', 'ar': 'السجل'},
   'sheet_ask': {'en': 'Worth raising in the appointment', 'ar': 'جدير بالذكر في الموعد'},
+  // The promise in this screen is the log's, and it is kept by a test:
+  // free_log_promise_test.dart fails if the log screen is ever put behind
+  // Billing.isPro. The log is free by promise, not by accident, and the
+  // appointment sheet is the only screen the purchase opens. If that changes,
+  // this copy has to change in the same commit.
   'sheet_locked_title': {
     'en': 'The appointment sheet is part of Pro',
     'ar': 'ورقة الموعد جزء من برو'
@@ -121,6 +122,8 @@ const Map<String, Map<String, String>> uiStrings = {
     'en': 'The free version shows one banner ad. It is non-personalised: no profile, no tracking, and nothing you log is sent with it.',
     'ar': 'النسخة المجانية تعرض إعلاناً واحداً أسفل الشاشة. وهو غير مخصص: بلا ملف تعريفي وبلا تتبع، ولا يُرسل معه أي شيء تسجله.'
   },
+  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذف السجل.'},
+  'undo': {'en': 'Undo', 'ar': 'تراجع'},
 };
 
 /// The voice of the app comes from the spec, not from a startup call, so a
@@ -129,6 +132,10 @@ const Map<String, Map<String, String>> uiStrings = {
 /// button reads as two authors.
 String t(String key, String lang) {
   if (lang == 'ar' && spec.feminine) {
+    // The feminine twins live in the app's spec, not in the shared table: a
+    // table every app carries should hold no register that only two of them use.
+    final local = spec.strings['${key}_f'];
+    if (local != null && local.length > 1 && local[1].isNotEmpty) return local[1];
     final gendered = uiStrings['${key}_f'];
     if (gendered != null) return gendered['ar'] ?? key;
   }
