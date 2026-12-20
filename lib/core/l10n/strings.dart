@@ -18,11 +18,12 @@ const Map<String, Map<String, String>> uiStrings = {
   'sources': {'en': 'Sources', 'ar': 'المصادر'},
   'disclaimer': {'en': 'Important', 'ar': 'تنبيه مهم'},
   'start_here': {'en': 'Start here', 'ar': 'ابدأ من هنا'},
+  'start_here_f': {'en': 'Start here', 'ar': 'ابدئي من هنا'},
   'your_progress': {'en': 'Your progress', 'ar': 'تقدمك'},
   'example_title': {'en': 'This is an example', 'ar': 'هذا مثال'},
   'example_body': {
     'en': 'The screen is showing sample entries so you can see how it works. They are not your records and nothing was saved.',
-    'ar': 'الشاشة تعرض تسجيلات تجريبية لترى كيف تعمل. ليست تسجيلاتك ولم يُحفظ منها شيء.',
+    'ar': 'الشاشة تعرض مدخلات تجريبية لترى كيف تعمل. ليست سجلاتك ولم يُحفظ منها شيء.',
   },
   'example_clear': {'en': 'Clear the example', 'ar': 'امسح المثال'},
   'week_n': {'en': 'Week', 'ar': 'الأسبوع'},
@@ -34,8 +35,6 @@ const Map<String, Map<String, String>> uiStrings = {
   'save': {'en': 'Save', 'ar': 'حفظ'},
   'cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
   'delete': {'en': 'Delete', 'ar': 'حذف'},
-  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذف السجل.'},
-  'undo': {'en': 'Undo', 'ar': 'تراجع'},
   'history': {'en': 'History', 'ar': 'السجل'},
   'no_entries': {'en': 'Nothing recorded yet.', 'ar': 'لا توجد تسجيلات بعد.'},
   'stats': {'en': 'Summary', 'ar': 'الملخص'},
@@ -110,11 +109,6 @@ const Map<String, Map<String, String>> uiStrings = {
   'sheet_medicines': {'en': 'Medicines and their rules', 'ar': 'الأدوية وقواعدها'},
   'sheet_record': {'en': 'Record', 'ar': 'السجل'},
   'sheet_ask': {'en': 'Worth raising in the appointment', 'ar': 'جدير بالذكر في الموعد'},
-  // The promise in this screen is the log's, and it is kept by a test:
-  // free_log_promise_test.dart fails if the log screen is ever put behind
-  // Billing.isPro. The log is free by promise, not by accident, and the
-  // appointment sheet is the only screen the purchase opens. If that changes,
-  // this copy has to change in the same commit.
   'sheet_locked_title': {
     'en': 'The appointment sheet is part of Pro',
     'ar': 'ورقة الموعد جزء من برو'
