@@ -460,14 +460,22 @@ const AppSpec spec = AppSpec(
           titleAr: 'الانزعاج متوقع، والألم الشديد إشارة توقف',
           bodyEn: 'The NHS leaflet for knee replacement rehabilitation says exercises may make the knee feel tight and uncomfortable, and that this is normal as long as it is tolerable for you. It also says to ease back when the exercises cause severe or extreme pain, and that this is not a no-pain-no-gain situation.',
           bodyAr: 'تقول نشرة هيئة الصحة البريطانية لتأهيل استبدال الركبة إن التمارين قد تجعل الركبة مشدودة وغير مرتاحة، وإن هذا طبيعي ما دام محتملاً لك. وتقول أيضاً إن عليك التخفيف حين تسبب التمارين ألماً شديداً، وإن الأمر ليس «لا ألم بلا نتيجة».',
-          source: Source('West Suffolk Hospital NHS: advice following total knee replacement', 'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf', labelAr: 'مستشفى وست سوفولك: نصائح بعد استبدال الركبة'),
+          source: Source(
+            'West Suffolk Hospital NHS: advice following total knee replacement',
+            'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf',
+            labelAr: 'مستشفى وست سوفولك: نصائح بعد استبدال الركبة',
+          ),
         ),
         Item(
           titleEn: 'Swelling that does not settle means the day was too much',
           titleAr: 'تورم لا يخف يعني أن اليوم كان زائداً',
           bodyEn: 'The same leaflet says swelling can be expected for months and is usually related to activity, but it should always decrease when the leg is elevated. Swelling that stays up after elevation is the signal that the load was too much, not that you need to push harder.',
           bodyAr: 'تقول النشرة نفسها إن التورم متوقع لأشهر ويرتبط عادة بالنشاط، لكنه يجب أن يخف دائماً عند رفع الساق. والتورم الذي يبقى بعد الرفع إشارة إلى أن الحمل زائد، لا إلى أن عليك أن تدفع أكثر.',
-          source: Source('West Suffolk Hospital NHS: advice following total knee replacement', 'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf', labelAr: 'مستشفى وست سوفولك: نصائح بعد استبدال الركبة'),
+          source: Source(
+            'West Suffolk Hospital NHS: advice following total knee replacement',
+            'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf',
+            labelAr: 'مستشفى وست سوفولك: نصائح بعد استبدال الركبة',
+          ),
         ),
         Item(
           titleEn: 'This app climbs on your numbers, not on the calendar',
@@ -669,7 +677,11 @@ const AppSpec spec = AppSpec(
     ),
   ],
   sources: [
-    Source('West Suffolk Hospital NHS: advice following total knee replacement', 'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf', labelAr: 'مستشفى وست سوفولك: نصائح بعد استبدال الركبة'),
+    Source(
+      'West Suffolk Hospital NHS: advice following total knee replacement',
+      'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf',
+      labelAr: 'مستشفى وست سوفولك: نصائح بعد استبدال الركبة',
+    ),
     Source('NHS: Knee replacement', 'https://www.nhs.uk/conditions/knee-replacement/'),
     Source('NHS: Knee replacement recovery', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
     Source('NHS: Hip replacement recovery', 'https://www.nhs.uk/conditions/hip-replacement/recovery/'),
