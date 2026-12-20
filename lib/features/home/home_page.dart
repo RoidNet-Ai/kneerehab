@@ -334,7 +334,11 @@ class _WeekCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '${lang == 'ar' ? 'الأسبوع' : 'Week'} ${lat(weekIndex + 1)} · ${week.title(lang)}',
+                    // The week's own title already opens with the week
+                    // ("Week 6: the review"), so prefixing the number printed it
+                    // twice - and in Arabic the numeral and the ordinal
+                    // disagreed in form while saying the same thing.
+                    week.title(lang),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
