@@ -59,7 +59,6 @@ void main() {
     // The table is the widget that draws the headings.
     final table = find.byType(RecordTable);
     expect(table, findsOneWidget, reason: 'the report does not draw the table');
-    final cardRight = tester.getRect(table).right;
 
     // Widths are not asserted here: the test font draws every glyph as a square
     // of the font size, so a heading measured in it is wider than on a phone and
