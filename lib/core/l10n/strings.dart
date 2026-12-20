@@ -110,6 +110,11 @@ const Map<String, Map<String, String>> uiStrings = {
   'sheet_medicines': {'en': 'Medicines and their rules', 'ar': 'الأدوية وقواعدها'},
   'sheet_record': {'en': 'Record', 'ar': 'السجل'},
   'sheet_ask': {'en': 'Worth raising in the appointment', 'ar': 'جدير بالذكر في الموعد'},
+  // The promise in this screen is the log's, and it is kept by a test:
+  // free_log_promise_test.dart fails if the log screen is ever put behind
+  // Billing.isPro. The log is free by promise, not by accident, and the
+  // appointment sheet is the only screen the purchase opens. If that changes,
+  // this copy has to change in the same commit.
   'sheet_locked_title': {
     'en': 'The appointment sheet is part of Pro',
     'ar': 'ورقة الموعد جزء من برو'
