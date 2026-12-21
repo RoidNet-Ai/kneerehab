@@ -70,3 +70,11 @@ Contains ads: yes, one banner, non-personalised (no profile, no tracking).
 In-app purchases: yes, one lifetime product (Pro) that removes the ads and opens the appointment sheet.
 Tracking: no. ATT prompt: none, because nothing is tracked across apps or sites.
 Privacy policy required before upload.
+
+## App Store: promotional text
+
+### Promotional text (limit 170, changeable without a new build)
+
+    EN  Twelve weeks after joint surgery: the daily set with the reason for each, walking targets, and the signs to call about.
+    AR  اثنا عشر أسبوعاً بعد جراحة المفصل: تمارين يومية مع سبب كل واحدة، وأهداف للمشي، وعلامات تستدعي الاتصال.
+
