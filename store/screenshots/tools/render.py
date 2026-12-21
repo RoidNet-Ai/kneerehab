@@ -181,7 +181,7 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
                                phone_top=cfg.SEARCH["phone_top"],
                                headline_size=cfg.SEARCH["headline_size"])
     os.makedirs(os.path.join(os.path.dirname(out_dir), "search-ads", lang), exist_ok=True)
-shot(html, os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png"), (1290, 2796))
+    shot(html, os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png"), (1290, 2796))
 
 
 def main():
@@ -225,7 +225,7 @@ def main():
             # app-store/<lang>/search.png and feature.png is where the committed
             # set keeps them, and a second copy under graphics/ is two sources of
             # truth for one asset.
-            graphics(lang, os.path.join(args.out, "app-store"))
+            graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
