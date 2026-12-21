@@ -28,7 +28,7 @@ class ProgramPage extends StatelessWidget {
     final done = state.doneSteps.length;
     final total = spec.stepCount;
     return Scaffold(
-      appBar: AppBar(title: Text(t('programme', lang))),
+      appBar: AppBar(title: Text(t('programme', lang), maxLines: 2, overflow: TextOverflow.ellipsis)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
@@ -286,7 +286,7 @@ class _TodayCard extends StatelessWidget {
                 controlAffinity: ListTileControlAffinity.leading,
                 value: false,
                 onChanged: (_) => state.toggleStep('w${week}s$index'),
-                title: Text(spec.weeks[week].steps[index].title(lang)),
+                title: Text(spec.weeks[week].steps[index].title(lang), maxLines: 2, overflow: TextOverflow.ellipsis),
               ),
             if (steps.length > shown.length)
               Padding(
