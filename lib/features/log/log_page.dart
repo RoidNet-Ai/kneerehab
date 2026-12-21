@@ -87,7 +87,8 @@ class _LogPageState extends State<LogPage> {
                     minLines: 2,
                     maxLines: 4,
                     decoration: InputDecoration(
-                      labelText: '${t('notes', lang)} (${t('optional', lang)})',
+                      labelText: t('notes', lang),
+                      helperText: t('optional', lang),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -204,7 +205,11 @@ class _FieldInput extends StatelessWidget {
         return TextFormField(
           initialValue: lat((value as num?)?.toInt() ?? field.min),
           keyboardType: TextInputType.number,
-          decoration: InputDecoration(labelText: field.label(lang)),
+          decoration: InputDecoration(
+            labelText: field.label(lang),
+            helperText: field.helper(lang).isEmpty ? null : field.helper(lang),
+            helperMaxLines: 2,
+          ),
           onChanged: (text) {
             final parsed = int.tryParse(text.replaceAll(RegExp(r'[^0-9]'), ''));
             onChanged(parsed ?? field.min);
@@ -213,7 +218,11 @@ class _FieldInput extends StatelessWidget {
       case FieldKind.text:
         return TextFormField(
           initialValue: value?.toString() ?? '',
-          decoration: InputDecoration(labelText: field.label(lang)),
+          decoration: InputDecoration(
+            labelText: field.label(lang),
+            helperText: field.helper(lang).isEmpty ? null : field.helper(lang),
+            helperMaxLines: 2,
+          ),
           onChanged: onChanged,
         );
       case FieldKind.choice:
@@ -226,7 +235,11 @@ class _FieldInput extends StatelessWidget {
           // field and drew the overflow stripes over the form.
           isExpanded: true,
           initialValue: current as String?,
-          decoration: InputDecoration(labelText: field.label(lang)),
+          decoration: InputDecoration(
+            labelText: field.label(lang),
+            helperText: field.helper(lang).isEmpty ? null : field.helper(lang),
+            helperMaxLines: 2,
+          ),
           items: [
             for (final choice in field.choices)
               DropdownMenuItem(value: choice.value, child: Text(choice.label(lang))),

@@ -85,6 +85,8 @@ class LogField {
     required this.labelAr,
     this.cardLabelEn = '',
     this.cardLabelAr = '',
+    this.helperEn = '',
+    this.helperAr = '',
     this.kind = FieldKind.scale,
     this.choices = const [],
     this.min = 1,
@@ -99,12 +101,21 @@ class LogField {
   /// not "Hot flushes today". Empty means the day's label is used as it is.
   final String cardLabelEn;
   final String cardLabelAr;
+
+  /// A second line under the field, for what the label had to give up to fit.
+  /// A floating label is one line that cannot wrap, so a name with a gloss in
+  /// brackets is cut on a narrow phone; the gloss lives here instead, where it
+  /// can be read and where it costs the label nothing.
+  final String helperEn;
+  final String helperAr;
   final FieldKind kind;
   final List<Choice> choices;
   final int min;
   final int max;
 
   String label(String lang) => lang == 'ar' ? labelAr : labelEn;
+
+  String helper(String lang) => lang == 'ar' ? helperAr : helperEn;
 
   String cardLabel(String lang) {
     final text = lang == 'ar' ? cardLabelAr : cardLabelEn;

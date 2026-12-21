@@ -637,8 +637,10 @@ const AppSpec spec = AppSpec(
     ),
     LogField(
       key: 'bend',
-      labelEn: 'Knee bend (degrees)',
-      labelAr: 'ثني الركبة (درجة)',
+      labelEn: 'Knee bend',
+      labelAr: 'ثني الركبة',
+      helperEn: 'degrees',
+      helperAr: 'درجة',
       kind: FieldKind.number,
       min: 0,
       max: 140,
