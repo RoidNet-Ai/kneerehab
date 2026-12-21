@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,7 +48,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
       spec.name(lang),
       spec.sheetIntro(lang),
       '',
-      '${t('sheet_prepared', lang)}: ${readableDate(DateTime.now(), lang)}',
+      '${t('sheet_prepared', lang)}: ${readableDate(clock.now(), lang)}',
       '${t('entries', lang)}: ${lat(entries.length)}',
     ];
     if (spec.stepCount > 0) {
@@ -277,8 +278,8 @@ class _Header extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               lang == 'ar'
-                  ? 'أُعدّ في ${readableDate(DateTime.now(), lang)}'
-                  : 'Prepared ${readableDate(DateTime.now(), lang)}',
+                  ? 'أُعدّ في ${readableDate(clock.now(), lang)}'
+                  : 'Prepared ${readableDate(clock.now(), lang)}',
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 8),

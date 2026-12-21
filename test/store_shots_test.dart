@@ -17,6 +17,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +36,21 @@ import 'package:kneerehab/features/log/log_page.dart';
 import 'package:kneerehab/features/program/program_page.dart';
 import 'package:kneerehab/features/report/report_page.dart';
 
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print dates and countdowns, so a capture taken on the wall clock asserts that
+/// day - a countdown moves a day per day and the frame goes red with no commit
+/// to blame. The harness pins the clock here; lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
+
+/// A capture test with the clock frozen at [kShotAt] for the whole body, so
+/// every date on every frame comes from the pin and not from the runner.
+void shotTest(String description, Future<void> Function(WidgetTester tester) body,
+    {Timeout? timeout}) {
+  testWidgets(description,
+      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+      timeout: timeout);
+}
+
 const bool _captureMode = bool.fromEnvironment('CAPTURE_MODE');
 String? _skipReason;
 String captureDir() => 'store/captures';
@@ -46,7 +62,7 @@ String captureDir() => 'store/captures';
 /// the programme card has a real decision to show and a real number to name.
 /// Notes sit on the two days the pain rose, which is what a person writes.
 List<Map<String, Object?>> _entries(String lang) {
-  final today = DateTime.now();
+  final today = clock.now();
   const before = [6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 4, 3, 3, 2, 2, 2];
   const after = [5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2];
   const swelling = [4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 3, 2, 2, 1, 1, 1];
@@ -119,7 +135,7 @@ Future<void> _loadFonts() async {
 /// The programme start is five weeks back, so the week card names a week the
 /// person is actually in rather than week one, and the progress bar has moved.
 String _startDate() {
-  final today = DateTime.now();
+  final today = clock.now();
   return DateTime(today.year, today.month, today.day)
       .subtract(const Duration(days: 35))
       .toIso8601String();
@@ -160,7 +176,7 @@ void main() {
 
   for (final arabic in [false, true]) {
     final lang = arabic ? 'ar' : 'en';
-    testWidgets('capture $lang', (tester) async {
+    shotTest('capture $lang', (tester) async {
       if (_skipReason != null) {
         markTestSkipped(_skipReason!);
         return;

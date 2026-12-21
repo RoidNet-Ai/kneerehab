@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -33,8 +34,8 @@ class ReportPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     lang == 'ar'
-                        ? 'أُعدّ في ${readableDate(DateTime.now(), lang)}'
-                        : 'Prepared ${readableDate(DateTime.now(), lang)}',
+                        ? 'أُعدّ في ${readableDate(clock.now(), lang)}'
+                        : 'Prepared ${readableDate(clock.now(), lang)}',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 8),
