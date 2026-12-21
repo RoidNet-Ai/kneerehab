@@ -8,7 +8,7 @@ const AppSpec spec = AppSpec(
   nameEn: 'Knee & Hip Rehab Plan',
   nameAr: 'خطة تأهيل الركبة والورك',
   taglineEn: 'Twelve weeks from the ward to the stairs',
-  taglineAr: 'اثنا عشر أسبوعاً من الكرسي إلى الدرج',
+  taglineAr: 'اثنا عشر أسبوعاً من العنبر إلى الدرج',
   seedColor: Color(0xFF3A6EA5),
   introEn: 'A week-by-week rehabilitation plan after knee or hip replacement, with the daily exercises, the walking targets, the swelling rules and the warning signs that mean call the surgical team.',
   introAr: 'خطة تأهيل أسبوعاً بأسبوع بعد تبديل الركبة أو الورك، مع التمارين اليومية وأهداف المشي وقواعد التورم والعلامات التي تعني اتصلي بالفريق الجراحي.',
@@ -116,7 +116,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Heel slides for bend',
           titleAr: 'سحب الكعب للثني',
           bodyEn: 'Slide the heel towards the bottom and hold the bend for five seconds. Bend is what gets you up from a chair and into a car.',
-          bodyAr: 'اسحب الكعب نحو الأسفل واحفظ الثني خمس ثوان. الثني هو ما يجعلك تنهض من الكرسي وتدخل السيارة.',
+          bodyAr: 'اسحب الكعب نحو الأسفل وأبقِ الثني خمس ثوان. الثني هو ما يجعلك تنهض من الكرسي وتدخل السيارة.',
           source: Source('NHS: knee replacement recovery', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
         ),
         Item(
@@ -167,7 +167,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Week three to six: bend and confidence',
           titleAr: 'الأسبوع الثالث إلى السادس: الثني والثقة',
           bodyEn: 'Target ninety degrees of knee bend by six weeks, and walking indoors without a frame. Stairs come one at a time.',
-          bodyAr: 'استهدف تسعين درجة ثني بحلول السادس والمشي داخلياً بلا مشاية. الدرج خطوة واحدة في كل مرة.',
+          bodyAr: 'استهدف تسعين درجة ثني بحلول الأسبوع السادس والمشي داخلياً بلا مشاية. الدرج خطوة واحدة في كل مرة.',
           source: Source('NHS: knee replacement recovery', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
         ),
         Item(
@@ -179,7 +179,7 @@ const AppSpec spec = AppSpec(
         ),
         Item(
           titleEn: 'Twelve weeks is not the end',
-          titleAr: 'الثاني عشر ليس النهاية',
+          titleAr: 'الثاني عشر أسبوعاً ليس النهاية',
           bodyEn: 'Strength keeps improving for a year. The people who do best are the ones still doing the exercises at six months.',
           bodyAr: 'القوة تتحسن سنة كاملة. أفضل النتائج تأتي ممن يستمرون في التمارين بعد ستة أشهر.',
           source: Source('NHS: knee replacement recovery', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
@@ -459,7 +459,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Discomfort is expected; severe pain is the stop signal',
           titleAr: 'الانزعاج متوقع، والألم الشديد إشارة توقف',
           bodyEn: 'The NHS leaflet for knee replacement rehabilitation says exercises may make the knee feel tight and uncomfortable, and that this is normal as long as it is tolerable for you. It also says to ease back when the exercises cause severe or extreme pain, and that this is not a no-pain-no-gain situation.',
-          bodyAr: 'تقول نشرة هيئة الصحة البريطانية لتأهيل استبدال الركبة إن التمارين قد تجعل الركبة مشدودة وغير مرتاحة، وإن هذا طبيعي ما دام محتملاً لك. وتقول أيضاً إن عليك التخفيف حين تسبب التمارين ألماً شديداً، وإن الأمر ليس «لا ألم بلا نتيجة».',
+          bodyAr: 'تقول نشرة هيئة الصحة البريطانية لتأهيل استبدال الركبة إن التمارين قد تجعل الركبة مشدودة وغير مرتاحة، وإن هذا طبيعي ما دام محتملاً لك. وتقول أيضاً إن عليك التخفيف حين تسبب التمارين ألماً شديداً، وإن الأمر ليس من باب «لا نتيجة بلا ألم».',
           source: Source(
             'West Suffolk Hospital NHS: advice following total knee replacement',
             'https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/Physiotherapy/6764-1-Total-knee-replacement-physio-advice-for-remote-patients.pdf',
