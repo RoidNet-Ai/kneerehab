@@ -78,3 +78,14 @@ Privacy policy required before upload.
     EN  Twelve weeks after joint surgery: the daily set with the reason for each, walking targets, and the signs to call about.
     AR  اثنا عشر أسبوعاً بعد جراحة المفصل: تمارين يومية مع سبب كل واحدة، وأهداف للمشي، وعلامات تستدعي الاتصال.
 
+## Links both stores require on the listing
+
+The per-app pages, not the fleet page: a listing must point at a page that
+names the app and its package. The fleet page carries the same text and the
+list of every app, and it is what the per-app page points to at the end.
+
+    EN  Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/kneerehab/privacy/en/
+        Terms of use:   https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/kneerehab/terms/en/
+
+    AR  سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/kneerehab/privacy/ar/
+        شروط الاستخدام: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/kneerehab/terms/ar/
