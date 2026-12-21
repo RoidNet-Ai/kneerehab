@@ -647,8 +647,11 @@ const AppSpec spec = AppSpec(
     ),
     LogField(
       key: 'note',
-      labelEn: 'What was hard today',
-      labelAr: 'ما كان صعباً اليوم',
+      // "today" is already the entry's date, printed at the top of the same
+      // screen, and the full sentence was cut at 320 and 360 in Arabic and up
+      // to 390 in English.
+      labelEn: 'What was hard',
+      labelAr: 'ما كان صعباً',
       kind: FieldKind.text,
     ),
   ],
