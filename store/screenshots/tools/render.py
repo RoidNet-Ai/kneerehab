@@ -208,15 +208,20 @@ def check_freshness(root):
 
     captures_commit names the head the captures were shot at. A commit after it
     that can move a pixel - a lib change, a dependency bump, a new asset, a
-    re-shot capture - means these frames may certify a tree that no longer
-    exists, and nothing else here would notice: the captures still match the
+    change to the capture harness - means these frames may certify a tree that
+    no longer exists, and nothing else here would notice: the captures still match the
     commit they came from, because that commit is in the past. Refuse to build
     and say how far behind the set is.
     """
     commit = cfg.APP.get("captures_commit")
     if not commit:
         return
-    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", cfg.APP["captures_dir"]]
+    # The captures themselves are not in this list, and that is the point: a run
+    # that replaces them always lands a commit after the stamp it sets, so a gate
+    # that counted the captures dir could never pass after the very workflow it
+    # tells you to run. What matters is that the frames are built from committed
+    # captures, which is the clean-tree check at the end of this function.
+    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", "test"]
     r = subprocess.run(["git", "-C", root, "rev-list", "--count", "%s..HEAD" % commit, "--"] + paths,
                        capture_output=True, text=True)
     if r.returncode != 0:
@@ -232,6 +237,12 @@ def check_freshness(root):
             "captures_commit. If the captures come back byte-identical the set "
             "stands, and the bump records that it was checked at that head."
             % (behind, commit, log))
+    dirty = subprocess.run(["git", "-C", root, "status", "--porcelain", "--",
+                            cfg.APP["captures_dir"]],
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        raise SystemExit("the captures are not committed, so a frame would be built "
+                         "from a file no commit holds:\n" + dirty)
 
 
 def main():
