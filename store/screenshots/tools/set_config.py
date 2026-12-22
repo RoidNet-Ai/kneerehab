@@ -34,7 +34,7 @@ APP = {
     "palette": dict(primary="#3A6EA5", paper="#F7F8FA", accent="#2C5580", ink="#14202B"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "09f8bd3",
+    "captures_commit": "5636b54",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -171,34 +171,27 @@ FEATURE = {
 # rows. This app crops with PIL against the capture, not with a CSS shift, so the
 # number is a row in a 2064 px wide image and is used as it is measured.
 IPAD_OFFSETS = {
-    ("ipad", "about", "ar"): 82,
-    ("ipad", "clinic", "ar"): 91,
-    ("ipad", "guide", "ar"): 82,
-    ("ipad", "home", "ar"): 91,
-    ("ipad", "home_b", "ar"): 91,
-    ("ipad", "log", "ar"): 91,
-    ("ipad", "log_b", "ar"): 91,
-    ("ipad", "program", "ar"): 91,
-    ("ipad", "program_b", "ar"): 91,
-    ("ipad", "report", "ar"): 91,
-    ("ipad", "report_tall", "ar"): 91,
-    ("ipad", "report_xxl", "ar"): 91,
-    ("ipad", "section", "ar"): 91,
-    ("ipad", "section_open", "ar"): 91,
-    ("ipad", "about", "en"): 82,
-    ("ipad", "clinic", "en"): 91,
-    ("ipad", "guide", "en"): 82,
-    ("ipad", "home", "en"): 91,
-    ("ipad", "home_b", "en"): 91,
-    ("ipad", "log", "en"): 91,
-    ("ipad", "log_b", "en"): 91,
-    ("ipad", "program", "en"): 91,
-    ("ipad", "program_b", "en"): 91,
-    ("ipad", "report", "en"): 91,
-    ("ipad", "report_tall", "en"): 91,
-    ("ipad", "report_xxl", "en"): 91,
-    ("ipad", "section", "en"): 91,
-    ("ipad", "section_open", "en"): 91,
+    # Measured on the 2064 x 2752 captures from the run at 8a6b1b8: the app bar's ink
+    # ends at 82 in both languages and the first card's ink starts at 136, so the crop
+    # opens at 120 - inside the band, 16 rows clear of the heading above and below.
+    ("ipad", "about", "ar"): 120,
+    ("ipad", "about", "en"): 120,
+    ("ipad", "clinic", "ar"): 120,
+    ("ipad", "clinic", "en"): 120,
+    ("ipad", "guide", "ar"): 120,
+    ("ipad", "guide", "en"): 120,
+    ("ipad", "home", "ar"): 120,
+    ("ipad", "home", "en"): 120,
+    ("ipad", "home_b", "ar"): 120,
+    ("ipad", "home_b", "en"): 120,
+    ("ipad", "log", "ar"): 120,
+    ("ipad", "log", "en"): 120,
+    ("ipad", "log_b", "ar"): 120,
+    ("ipad", "log_b", "en"): 120,
+    ("ipad", "program", "ar"): 120,
+    ("ipad", "program", "en"): 120,
+    ("ipad", "program_b", "ar"): 120,
+    ("ipad", "program_b", "en"): 120,
 }
 
 # The unit every offset above is measured in. Two apps, two units, one name:
