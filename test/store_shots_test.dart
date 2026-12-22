@@ -184,7 +184,11 @@ void main() {
   ];
   for (final layout in layouts) {
   for (final arabic in [false, true]) {
-    final lang = (arabic ? 'ar' : 'en') + layout.suffix;
+    // The language the app is asked for, and the prefix its files carry. They are
+    // not the same string: 'ar_tablet' is not a locale, and seeding the app with it
+    // drew an English screen inside an RTL layout.
+    final code = arabic ? 'ar' : 'en';
+    final lang = code + layout.suffix;
     shotTest('capture $lang', (tester) async {
       if (_skipReason != null) {
         markTestSkipped(_skipReason!);
@@ -200,7 +204,7 @@ void main() {
       tester.view.devicePixelRatio = layout.ratio;
       addTearDown(tester.view.reset);
 
-      final state = await _boot(lang);
+      final state = await _boot(code);
       final key = GlobalKey();
 
       void drain() {
@@ -237,7 +241,7 @@ void main() {
                   fontFamilyFallback: const ['Roboto', 'Noto Sans', 'Almarai'],
                 ),
               ),
-              locale: Locale(lang),
+              locale: Locale(code),
               supportedLocales: const [Locale('en'), Locale('ar')],
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
               builder: (context, child) => Directionality(

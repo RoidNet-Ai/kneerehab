@@ -69,8 +69,13 @@ def pick(value, profile, lang):
     """One value for this store and language: a plain value, a (en, ar) pair, or
     a dict keyed by store. A frame may be scrolled and cut differently in each
     store, and differently again in Arabic."""
-    if isinstance(value, dict) and profile in value:
-        value = value[profile]
+    if isinstance(value, dict):
+        if profile in value:
+            value = value[profile]
+        elif profile == "ipad" and "apple" in value:
+            # The iPad canvas is the App Store family: a crop written for the App
+            # Store is the one it takes when no tablet value was written.
+            value = value["apple"]
     if isinstance(value, (tuple, list)):
         value = value[0] if lang == "en" else value[1]
     return value
@@ -80,6 +85,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
     offset = pick(shot_cfg["offset"], profile, lang)
     bottom = pick(shot_cfg["bottom"], profile, lang)
+    key = (profile, capture, "en" if lang == "en" else "ar")
+    if profile == "ipad":
+        # The tablet layout puts the heading at different rows than the phone one, so
+        # a phone offset does not carry over: each frame has its own measured band.
+        offset = getattr(cfg, "IPAD_OFFSETS", {}).get(key, offset)
     src = capture_path(capture, lang, tablet=(profile == "ipad"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
@@ -262,7 +272,15 @@ def main():
                       profile=profile)
                 made += 1
         if args.profile in ("ipad", "both"):
-            for i, s in enumerate(cfg.APPLE, start=1):
+            # The same frame list as the phone sets, numbered over the frames this
+            # store ships: a frame held for one store is not in the iPad set either,
+            # and the numbering has no hole in it.
+            # The iPad canvas is the App Store family, so every frame the App Store
+            # ships belongs here too; a frame held for Play only does not.
+            shipped = [f for f in cfg.FRAMES if "apple" in f.get("stores", ("apple", "play"))]
+            for i, s in enumerate(shipped, start=1):
+                if lang in s.get("hold", ()):
+                    continue
                 frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
                       profile="ipad")
                 made += 1
