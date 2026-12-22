@@ -174,8 +174,17 @@ void main() {
     await _loadFonts();
   });
 
+  // Two surfaces. The iPad frame needs a capture laid out at tablet width: a phone
+  // capture scaled up is a different composition, not a bigger one. The width
+  // changes between the two, the logical heights do not - a page that needed 1900 dp
+  // on a phone needs less on a tablet, but it still needs its tall variant.
+  const layouts = [
+    (suffix: '', width: 390.0, ratio: 3.0),
+    (suffix: '_tablet', width: 1032.0, ratio: 2.0),
+  ];
+  for (final layout in layouts) {
   for (final arabic in [false, true]) {
-    final lang = arabic ? 'ar' : 'en';
+    final lang = (arabic ? 'ar' : 'en') + layout.suffix;
     shotTest('capture $lang', (tester) async {
       if (_skipReason != null) {
         markTestSkipped(_skipReason!);
@@ -186,8 +195,9 @@ void main() {
       debugDisableShadows = false;
       addTearDown(() => debugDisableShadows = true);
 
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
-      tester.view.devicePixelRatio = 3;
+      tester.view.physicalSize =
+          Size(layout.width * layout.ratio, 844 * layout.ratio);
+      tester.view.devicePixelRatio = layout.ratio;
       addTearDown(tester.view.reset);
 
       final state = await _boot(lang);
@@ -207,7 +217,7 @@ void main() {
         final boundary =
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         await tester.runAsync(() async {
-          final image = await boundary.toImage(pixelRatio: 3.0);
+          final image = await boundary.toImage(pixelRatio: layout.ratio);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
           File('${captureDir()}/${lang}_$name.png')
               .writeAsBytesSync(bytes!.buffer.asUint8List());
@@ -315,19 +325,23 @@ void main() {
       // blank band wide enough for a cut, so a crop can only end inside the
       // list. On a taller surface the whole page lays out in one image and the
       // paper under the last card is there to cut in.
-      tester.view.physicalSize = const Size(390 * 3, 1100 * 3);
+      tester.view.physicalSize =
+          Size(layout.width * layout.ratio, 1100 * layout.ratio);
       await pumpPage(ReportPage(state: state));
       await shot('report_tall');
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.physicalSize =
+          Size(layout.width * layout.ratio, 844 * layout.ratio);
 
       // The report's cards and the questions after them have no blank band
       // between them at 844 dp, so a crop can only end inside the list. On a
       // surface tall enough for the whole page to lay out, the paper under the
       // last card is there to cut in.
-      tester.view.physicalSize = const Size(390 * 3, 1900 * 3);
+      tester.view.physicalSize =
+          Size(layout.width * layout.ratio, 1900 * layout.ratio);
       await pumpPage(ReportPage(state: state));
       await shot('report_xxl');
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.physicalSize =
+          Size(layout.width * layout.ratio, 844 * layout.ratio);
 
       await pumpPage(ClinicSheetPage(state: state));
       await shot('clinic');
@@ -361,5 +375,6 @@ void main() {
         await shot('session');
       }
     });
+  }
   }
 }

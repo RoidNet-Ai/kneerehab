@@ -54,7 +54,7 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang):
+def capture_path(name, lang, tablet=False):
     """Where the store captures live: the app's own captures dir, never test/goldens."""
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
@@ -78,7 +78,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
     offset = pick(shot_cfg["offset"], profile, lang)
     bottom = pick(shot_cfg["bottom"], profile, lang)
-    src = capture_path(capture, lang)
+    src = capture_path(capture, lang, tablet=(profile == "ipad"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is
@@ -101,7 +101,8 @@ def frame(shot_cfg, lang, out, profile="apple"):
     _scale = canvas2.PROFILES[profile]["phone_scale"]
     card_h = int(round(_h * 396.0 / _w * _scale))
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src,
+                 canvas2.PROFILES[profile]["screen_w"]))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
@@ -226,7 +227,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -257,6 +258,11 @@ def main():
                     continue
                 frame(s, lang, os.path.join(args.out, store, lang, "%02d.png" % i),
                       profile=profile)
+                made += 1
+        if args.profile in ("ipad", "both"):
+            for i, s in enumerate(cfg.APPLE, start=1):
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
+                      profile="ipad")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             # search and feature belong beside the frames they ship with:
