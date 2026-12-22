@@ -58,9 +58,11 @@ def capture_path(name, lang, tablet=False):
     """Where the store captures live: the app's own captures dir, never test/goldens."""
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
-    # screen: en_home.png, ar_home.png. One directory, both languages, no
-    # guessing which one a bare name belongs to.
-    return os.path.join(ROOT, d, lang + "_" + name + ".png")
+    # screen: en_home.png, ar_home.png, and ar_tablet_home.png for the tablet
+    # surface. One directory, both languages, no guessing which one a bare name
+    # belongs to.
+    prefix = lang + ("_tablet" if tablet else "")
+    return os.path.join(ROOT, d, prefix + "_" + name + ".png")
 
 
 def pick(value, profile, lang):
