@@ -61,6 +61,17 @@ String captureDir() => 'store/captures';
 /// 105 degrees. The last two sessions are inside the app's tolerable range, so
 /// the programme card has a real decision to show and a real number to name.
 /// Notes sit on the two days the pain rose, which is what a person writes.
+/// The canvas a shot is drawn on. The iPad slot is 2064 x 2752, so a tablet
+/// capture is laid out at 1032 x 1376 logical and every tablet shot uses that
+/// canvas whatever height its phone variant asks for: a 2064 x 1688 capture - the
+/// phone's 844 dp at tablet width - is a landscape shape and lands in the portrait
+/// card as a small window with the gradient showing under it. A page that needs
+/// more rows than 1376 on a phone gets them back from the tablet's own width.
+Size shotCanvas(({String suffix, double width, double ratio}) layout, double heightDp) {
+  final h = layout.suffix == '_tablet' ? 1376.0 : heightDp;
+  return Size(layout.width * layout.ratio, h * layout.ratio);
+}
+
 List<Map<String, Object?>> _entries(String lang) {
   final today = clock.now();
   const before = [6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 4, 3, 3, 2, 2, 2];
@@ -200,7 +211,7 @@ void main() {
       addTearDown(() => debugDisableShadows = true);
 
       tester.view.physicalSize =
-          Size(layout.width * layout.ratio, 844 * layout.ratio);
+          shotCanvas(layout, 844);
       tester.view.devicePixelRatio = layout.ratio;
       addTearDown(tester.view.reset);
 
@@ -330,22 +341,22 @@ void main() {
       // list. On a taller surface the whole page lays out in one image and the
       // paper under the last card is there to cut in.
       tester.view.physicalSize =
-          Size(layout.width * layout.ratio, 1100 * layout.ratio);
+          shotCanvas(layout, 1100);
       await pumpPage(ReportPage(state: state));
       await shot('report_tall');
       tester.view.physicalSize =
-          Size(layout.width * layout.ratio, 844 * layout.ratio);
+          shotCanvas(layout, 844);
 
       // The report's cards and the questions after them have no blank band
       // between them at 844 dp, so a crop can only end inside the list. On a
       // surface tall enough for the whole page to lay out, the paper under the
       // last card is there to cut in.
       tester.view.physicalSize =
-          Size(layout.width * layout.ratio, 1900 * layout.ratio);
+          shotCanvas(layout, 1900);
       await pumpPage(ReportPage(state: state));
       await shot('report_xxl');
       tester.view.physicalSize =
-          Size(layout.width * layout.ratio, 844 * layout.ratio);
+          shotCanvas(layout, 844);
 
       await pumpPage(ClinicSheetPage(state: state));
       await shot('clinic');
