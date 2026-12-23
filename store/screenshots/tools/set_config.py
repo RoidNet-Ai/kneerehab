@@ -90,7 +90,7 @@ FRAMES = [
         capture="home",
         stores=("play",),
         offset={"play": (160, 160)},
-        bottom={"play": (1640, 1640)},
+        bottom={"play": (1640, 1677)},
         cap_en="Today's session, and what your logged pain says",
         cap_ar="جلسة اليوم، وما يقوله الألم الذي سجّلته",
     ),
