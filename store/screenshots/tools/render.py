@@ -54,14 +54,16 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang, tablet=False):
+def capture_path(name, lang, tablet=False, play=False):
     """Where the store captures live: the app's own captures dir, never test/goldens."""
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
     # screen: en_home.png, ar_home.png, and ar_tablet_home.png for the tablet
     # surface. One directory, both languages, no guessing which one a bare name
     # belongs to.
-    prefix = lang + ("_tablet" if tablet else "")
+    # A Play frame takes the capture drawn at Play's own surface: a 6.7-inch
+    # layout squeezed into 9:16 is a screen a Play buyer never sees.
+    prefix = lang + ("_tablet" if tablet else "") + ("_play" if play else "")
     return os.path.join(ROOT, d, prefix + "_" + name + ".png")
 
 
@@ -90,7 +92,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # The tablet layout puts the heading at different rows than the phone one, so
         # a phone offset does not carry over: each frame has its own measured band.
         offset = getattr(cfg, "IPAD_OFFSETS", {}).get(key, offset)
-    src = capture_path(capture, lang, tablet=(profile == "ipad"))
+    src = capture_path(capture, lang, tablet=(profile == "ipad"), play=(profile == "play"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is

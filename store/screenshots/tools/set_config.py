@@ -34,7 +34,7 @@ APP = {
     "palette": dict(primary="#3A6EA5", paper="#F7F8FA", accent="#2C5580", ink="#14202B"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "5636b54",
+    "captures_commit": "250d3a3",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
