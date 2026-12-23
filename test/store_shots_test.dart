@@ -68,7 +68,11 @@ String captureDir() => 'store/captures';
 /// card as a small window with the gradient showing under it. A page that needs
 /// more rows than 1376 on a phone gets them back from the tablet's own width.
 Size shotCanvas(({String suffix, double width, double ratio}) layout, double heightDp) {
-  final h = layout.suffix == '_tablet' ? 1376.0 : heightDp;
+  final h = layout.suffix == '_tablet'
+      ? 1376.0
+      : layout.suffix == '_play'
+          ? 640.0
+          : heightDp;
   return Size(layout.width * layout.ratio, h * layout.ratio);
 }
 
@@ -189,9 +193,14 @@ void main() {
   // capture scaled up is a different composition, not a bigger one. The width
   // changes between the two, the logical heights do not - a page that needed 1900 dp
   // on a phone needs less on a tablet, but it still needs its tall variant.
+  // Three surfaces. The Play frames were composed from the Apple captures at the
+  // Play canvas, so a 9:16 frame showed a 6.7-inch layout squeezed into it - a
+  // screen a Play buyer never sees. Play's phone is 360 x 640 logical at 3x, which
+  // is 1080 x 1920.
   const layouts = [
     (suffix: '', width: 390.0, ratio: 3.0),
     (suffix: '_tablet', width: 1032.0, ratio: 2.0),
+    (suffix: '_play', width: 360.0, ratio: 3.0),
   ];
   for (final layout in layouts) {
   for (final arabic in [false, true]) {
