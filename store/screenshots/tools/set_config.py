@@ -34,7 +34,7 @@ APP = {
     "palette": dict(primary="#3A6EA5", paper="#F7F8FA", accent="#2C5580", ink="#14202B"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "f84afae",
+    "captures_commit": "250d3a3",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -155,6 +155,11 @@ SEARCH = {
     "claim_ar": "سجل واحد لكل جلسة",
     "phone_top": 870,
     "headline_size": 104,
+    # Apple's search-ad creative is its own size: 1290x2796, while the
+    # app-store frames are drawn at whatever canvas the profile names. Taking the
+    # search ad's size from the profile made it follow the renderer instead of the
+    # store, so a canvas change would have moved it silently.
+    "size": (1290, 2796),
 }
 FEATURE = {
     "device": False,
@@ -166,3 +171,46 @@ FEATURE = {
     "sub_en": "A staged plan, the pain it reads, and the signs to stop for",
     "sub_ar": "خطة متدرجة، والألم الذي تقرأه، والعلامات التي تتوقف عندها",
 }
+
+# iPad crop offsets: the blank band under the app bar, in the tablet capture's own
+# rows. This app crops with PIL against the capture, not with a CSS shift, so the
+# number is a row in a 2064 px wide image and is used as it is measured.
+IPAD_OFFSETS = {
+    # Measured on the 2064 x 2752 captures from the run at 8a6b1b8: the app bar's ink
+    # ends at 82 in both languages and the first card's ink starts at 136, so the crop
+    # opens at 120 - inside the band, 16 rows clear of the heading above and below.
+    ("ipad", "about", "ar"): 120,
+    ("ipad", "about", "en"): 120,
+    ("ipad", "clinic", "ar"): 120,
+    ("ipad", "clinic", "en"): 120,
+    ("ipad", "guide", "ar"): 120,
+    ("ipad", "guide", "en"): 120,
+    ("ipad", "home", "ar"): 120,
+    ("ipad", "home", "en"): 120,
+    ("ipad", "home_b", "ar"): 120,
+    ("ipad", "home_b", "en"): 120,
+    ("ipad", "log", "ar"): 120,
+    ("ipad", "log", "en"): 120,
+    ("ipad", "log_b", "ar"): 120,
+    ("ipad", "log_b", "en"): 120,
+    ("ipad", "program", "ar"): 120,
+    ("ipad", "program", "en"): 120,
+    ("ipad", "program_b", "ar"): 120,
+    ("ipad", "program_b", "en"): 120,
+}
+
+# The unit every offset above is measured in. Two apps, two units, one name:
+#
+#   capture_row  the frame crops the capture with PIL, so the number is a row of
+#                the capture as it was written (2064 rows wide on a tablet), and
+#                it is used as measured.
+#   logical_px   the card shifts the screen in CSS inside a scaled layout, so the
+#                number is a logical pixel of the profile's screen width and is
+#                half a capture row at ratio 2.0.
+#
+# This is not a style question. kneerehab's offsets were written as logical px
+# from the ibsdiary habit, and a tablet frame opened 45 rows above its band, so
+# the crop sliced the app bar in one language and sat in the gap in the other.
+# render.py applies the offset the way this says; checks/shot_units.py in
+# roidnet-workflows fails an app whose declaration and mechanism disagree.
+OFFSET_UNIT = "capture_row"

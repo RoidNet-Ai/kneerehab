@@ -1,0 +1,49 @@
+name: Check
+
+# This repo had no check on push at all: build.yml compiles, screenshots.yml shoots,
+# and nothing ran analyze or the test suite, so a broken main was not a failure - it
+# was the normal state. It calls the shared workflow so the rules live in one place.
+# A README edit does not trigger it; only code, data and dependencies do.
+
+on:
+  # So a red Check can be re-run on demand: a store-only commit touches none
+  # of the paths below, and a check you cannot re-run is a check you have to trust.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - "android/**"
+      - "lib/**"
+      - "test/**"
+      - "assets/**"
+      - "docs/**"
+      - "store/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "analysis_options.yaml"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "ios/**"
+      - "android/**"
+      - "lib/**"
+      - "test/**"
+      - "assets/**"
+      - "docs/**"
+      - "store/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "analysis_options.yaml"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-check.yml@main

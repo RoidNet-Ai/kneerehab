@@ -61,6 +61,21 @@ String captureDir() => 'store/captures';
 /// 105 degrees. The last two sessions are inside the app's tolerable range, so
 /// the programme card has a real decision to show and a real number to name.
 /// Notes sit on the two days the pain rose, which is what a person writes.
+/// The canvas a shot is drawn on. The iPad slot is 2064 x 2752, so a tablet
+/// capture is laid out at 1032 x 1376 logical and every tablet shot uses that
+/// canvas whatever height its phone variant asks for: a 2064 x 1688 capture - the
+/// phone's 844 dp at tablet width - is a landscape shape and lands in the portrait
+/// card as a small window with the gradient showing under it. A page that needs
+/// more rows than 1376 on a phone gets them back from the tablet's own width.
+Size shotCanvas(({String suffix, double width, double ratio}) layout, double heightDp) {
+  final h = layout.suffix == '_tablet'
+      ? 1376.0
+      : layout.suffix == '_play'
+          ? 640.0
+          : heightDp;
+  return Size(layout.width * layout.ratio, h * layout.ratio);
+}
+
 List<Map<String, Object?>> _entries(String lang) {
   final today = clock.now();
   const before = [6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 4, 3, 3, 2, 2, 2];
@@ -174,8 +189,26 @@ void main() {
     await _loadFonts();
   });
 
+  // Two surfaces. The iPad frame needs a capture laid out at tablet width: a phone
+  // capture scaled up is a different composition, not a bigger one. The width
+  // changes between the two, the logical heights do not - a page that needed 1900 dp
+  // on a phone needs less on a tablet, but it still needs its tall variant.
+  // Three surfaces. The Play frames were composed from the Apple captures at the
+  // Play canvas, so a 9:16 frame showed a 6.7-inch layout squeezed into it - a
+  // screen a Play buyer never sees. Play's phone is 360 x 640 logical at 3x, which
+  // is 1080 x 1920.
+  const layouts = [
+    (suffix: '', width: 390.0, ratio: 3.0),
+    (suffix: '_tablet', width: 1032.0, ratio: 2.0),
+    (suffix: '_play', width: 360.0, ratio: 3.0),
+  ];
+  for (final layout in layouts) {
   for (final arabic in [false, true]) {
-    final lang = arabic ? 'ar' : 'en';
+    // The language the app is asked for, and the prefix its files carry. They are
+    // not the same string: 'ar_tablet' is not a locale, and seeding the app with it
+    // drew an English screen inside an RTL layout.
+    final code = arabic ? 'ar' : 'en';
+    final lang = code + layout.suffix;
     shotTest('capture $lang', (tester) async {
       if (_skipReason != null) {
         markTestSkipped(_skipReason!);
@@ -186,11 +219,12 @@ void main() {
       debugDisableShadows = false;
       addTearDown(() => debugDisableShadows = true);
 
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
-      tester.view.devicePixelRatio = 3;
+      tester.view.physicalSize =
+          shotCanvas(layout, 844);
+      tester.view.devicePixelRatio = layout.ratio;
       addTearDown(tester.view.reset);
 
-      final state = await _boot(lang);
+      final state = await _boot(code);
       final key = GlobalKey();
 
       void drain() {
@@ -207,7 +241,7 @@ void main() {
         final boundary =
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         await tester.runAsync(() async {
-          final image = await boundary.toImage(pixelRatio: 3.0);
+          final image = await boundary.toImage(pixelRatio: layout.ratio);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
           File('${captureDir()}/${lang}_$name.png')
               .writeAsBytesSync(bytes!.buffer.asUint8List());
@@ -227,7 +261,7 @@ void main() {
                   fontFamilyFallback: const ['Roboto', 'Noto Sans', 'Almarai'],
                 ),
               ),
-              locale: Locale(lang),
+              locale: Locale(code),
               supportedLocales: const [Locale('en'), Locale('ar')],
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
               builder: (context, child) => Directionality(
@@ -315,19 +349,23 @@ void main() {
       // blank band wide enough for a cut, so a crop can only end inside the
       // list. On a taller surface the whole page lays out in one image and the
       // paper under the last card is there to cut in.
-      tester.view.physicalSize = const Size(390 * 3, 1100 * 3);
+      tester.view.physicalSize =
+          shotCanvas(layout, 1100);
       await pumpPage(ReportPage(state: state));
       await shot('report_tall');
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.physicalSize =
+          shotCanvas(layout, 844);
 
       // The report's cards and the questions after them have no blank band
       // between them at 844 dp, so a crop can only end inside the list. On a
       // surface tall enough for the whole page to lay out, the paper under the
       // last card is there to cut in.
-      tester.view.physicalSize = const Size(390 * 3, 1900 * 3);
+      tester.view.physicalSize =
+          shotCanvas(layout, 1900);
       await pumpPage(ReportPage(state: state));
       await shot('report_xxl');
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.physicalSize =
+          shotCanvas(layout, 844);
 
       await pumpPage(ClinicSheetPage(state: state));
       await shot('clinic');
@@ -361,5 +399,6 @@ void main() {
         await shot('session');
       }
     });
+  }
   }
 }

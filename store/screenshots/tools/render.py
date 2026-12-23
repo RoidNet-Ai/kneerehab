@@ -54,21 +54,30 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang):
+def capture_path(name, lang, tablet=False, play=False):
     """Where the store captures live: the app's own captures dir, never test/goldens."""
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
-    # screen: en_home.png, ar_home.png. One directory, both languages, no
-    # guessing which one a bare name belongs to.
-    return os.path.join(ROOT, d, lang + "_" + name + ".png")
+    # screen: en_home.png, ar_home.png, and ar_tablet_home.png for the tablet
+    # surface. One directory, both languages, no guessing which one a bare name
+    # belongs to.
+    # A Play frame takes the capture drawn at Play's own surface: a 6.7-inch
+    # layout squeezed into 9:16 is a screen a Play buyer never sees.
+    prefix = lang + ("_tablet" if tablet else "") + ("_play" if play else "")
+    return os.path.join(ROOT, d, prefix + "_" + name + ".png")
 
 
 def pick(value, profile, lang):
     """One value for this store and language: a plain value, a (en, ar) pair, or
     a dict keyed by store. A frame may be scrolled and cut differently in each
     store, and differently again in Arabic."""
-    if isinstance(value, dict) and profile in value:
-        value = value[profile]
+    if isinstance(value, dict):
+        if profile in value:
+            value = value[profile]
+        elif profile == "ipad" and "apple" in value:
+            # The iPad canvas is the App Store family: a crop written for the App
+            # Store is the one it takes when no tablet value was written.
+            value = value["apple"]
     if isinstance(value, (tuple, list)):
         value = value[0] if lang == "en" else value[1]
     return value
@@ -78,7 +87,12 @@ def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
     offset = pick(shot_cfg["offset"], profile, lang)
     bottom = pick(shot_cfg["bottom"], profile, lang)
-    src = capture_path(capture, lang)
+    key = (profile, capture, "en" if lang == "en" else "ar")
+    if profile == "ipad":
+        # The tablet layout puts the heading at different rows than the phone one, so
+        # a phone offset does not carry over: each frame has its own measured band.
+        offset = getattr(cfg, "IPAD_OFFSETS", {}).get(key, offset)
+    src = capture_path(capture, lang, tablet=(profile == "ipad"), play=(profile == "play"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is
@@ -88,8 +102,15 @@ def frame(shot_cfg, lang, out, profile="apple"):
     shift = ""
     if offset or bottom:
         from PIL import Image
+        # A name of its own per render, not per frame: two renders of the same
+        # frame in one comparison shared this path, so the second overwrote the
+        # first one's crop and the two HTML files pointed at the same file. The
+        # shots are per-frame so no frame shipped wrong, but a comparison whose
+        # input is overwritten by the run it is comparing against is not a
+        # comparison.
         cropped = os.path.join(tempfile.gettempdir(),
-                               "crop_%s_%s_%d_%s.png" % (capture, lang, offset or 0, bottom))
+                               "crop_%s_%s_%d_%s_%d.png" % (capture, lang, offset or 0, bottom,
+                                                             os.getpid()))
         im = Image.open(src)
         im.crop((0, offset or 0, im.width, bottom or im.height)).save(cropped)
         src = cropped
@@ -99,9 +120,14 @@ def frame(shot_cfg, lang, out, profile="apple"):
     from PIL import Image as _Image
     _w, _h = _Image.open(src).size
     _scale = canvas2.PROFILES[profile]["phone_scale"]
-    card_h = int(round(_h * 396.0 / _w * _scale))
+    # screen_w is the number the card is drawn at, so the card's height is that
+    # number's ratio and not a second literal: 396.0 written here agreed with
+    # screen_w only while every profile happened to be 396 wide.
+    _screen_w = canvas2.PROFILES[profile]["screen_w"]
+    card_h = int(round(_h * _screen_w / _w * _scale))
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src,
+                 canvas2.PROFILES[profile]["screen_w"]))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
@@ -187,7 +213,7 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
                                headline_size=cfg.SEARCH["headline_size"])
     os.makedirs(os.path.join(os.path.dirname(out_dir), "search-ads", lang), exist_ok=True)
     shot(html, os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png"),
-         (canvas2.PROFILES["apple"]["W"], canvas2.PROFILES["apple"]["H"]))
+         cfg.SEARCH["size"])
 
 
 def check_freshness(root):
@@ -195,15 +221,20 @@ def check_freshness(root):
 
     captures_commit names the head the captures were shot at. A commit after it
     that can move a pixel - a lib change, a dependency bump, a new asset, a
-    re-shot capture - means these frames may certify a tree that no longer
-    exists, and nothing else here would notice: the captures still match the
+    change to the capture harness - means these frames may certify a tree that
+    no longer exists, and nothing else here would notice: the captures still match the
     commit they came from, because that commit is in the past. Refuse to build
     and say how far behind the set is.
     """
     commit = cfg.APP.get("captures_commit")
     if not commit:
         return
-    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", cfg.APP["captures_dir"]]
+    # The captures themselves are not in this list, and that is the point: a run
+    # that replaces them always lands a commit after the stamp it sets, so a gate
+    # that counted the captures dir could never pass after the very workflow it
+    # tells you to run. What matters is that the frames are built from committed
+    # captures, which is the clean-tree check at the end of this function.
+    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", "test"]
     r = subprocess.run(["git", "-C", root, "rev-list", "--count", "%s..HEAD" % commit, "--"] + paths,
                        capture_output=True, text=True)
     if r.returncode != 0:
@@ -219,6 +250,12 @@ def check_freshness(root):
             "captures_commit. If the captures come back byte-identical the set "
             "stands, and the bump records that it was checked at that head."
             % (behind, commit, log))
+    dirty = subprocess.run(["git", "-C", root, "status", "--porcelain", "--",
+                            cfg.APP["captures_dir"]],
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        raise SystemExit("the captures are not committed, so a frame would be built "
+                         "from a file no commit holds:\n" + dirty)
 
 
 def main():
@@ -226,7 +263,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -257,6 +294,19 @@ def main():
                     continue
                 frame(s, lang, os.path.join(args.out, store, lang, "%02d.png" % i),
                       profile=profile)
+                made += 1
+        if args.profile in ("ipad", "both"):
+            # The same frame list as the phone sets, numbered over the frames this
+            # store ships: a frame held for one store is not in the iPad set either,
+            # and the numbering has no hole in it.
+            # The iPad canvas is the App Store family, so every frame the App Store
+            # ships belongs here too; a frame held for Play only does not.
+            shipped = [f for f in cfg.FRAMES if "apple" in f.get("stores", ("apple", "play"))]
+            for i, s in enumerate(shipped, start=1):
+                if lang in s.get("hold", ()):
+                    continue
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
+                      profile="ipad")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             # search and feature belong beside the frames they ship with:
