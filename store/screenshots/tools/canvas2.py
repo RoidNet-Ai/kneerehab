@@ -158,7 +158,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
   font-weight:400;line-height:1.36}}
-.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{pr['phone_w']}px;
+.phone{{position:absolute;left:{(W - pr['phone_w']) / 2:.1f}px;right:auto;width:{pr['phone_w']}px;
   top:{phone_top}px;height:{phone_h}px;border-radius:{pr['radius']}px;overflow:hidden;background:{p.paper};
   box-shadow:0 50px 130px rgba(0,0,0,.34)}}
 .scaler{{position:absolute;top:0;left:0;width:{pr["screen_w"]}px;transform-origin:top left;transform:scale({phone_scale})}}
