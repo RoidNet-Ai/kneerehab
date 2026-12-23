@@ -100,8 +100,15 @@ def frame(shot_cfg, lang, out, profile="apple"):
     shift = ""
     if offset or bottom:
         from PIL import Image
+        # A name of its own per render, not per frame: two renders of the same
+        # frame in one comparison shared this path, so the second overwrote the
+        # first one's crop and the two HTML files pointed at the same file. The
+        # shots are per-frame so no frame shipped wrong, but a comparison whose
+        # input is overwritten by the run it is comparing against is not a
+        # comparison.
         cropped = os.path.join(tempfile.gettempdir(),
-                               "crop_%s_%s_%d_%s.png" % (capture, lang, offset or 0, bottom))
+                               "crop_%s_%s_%d_%s_%d.png" % (capture, lang, offset or 0, bottom,
+                                                             os.getpid()))
         im = Image.open(src)
         im.crop((0, offset or 0, im.width, bottom or im.height)).save(cropped)
         src = cropped
@@ -111,7 +118,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
     from PIL import Image as _Image
     _w, _h = _Image.open(src).size
     _scale = canvas2.PROFILES[profile]["phone_scale"]
-    card_h = int(round(_h * 396.0 / _w * _scale))
+    # screen_w is the number the card is drawn at, so the card's height is that
+    # number's ratio and not a second literal: 396.0 written here agreed with
+    # screen_w only while every profile happened to be 396 wide.
+    _screen_w = canvas2.PROFILES[profile]["screen_w"]
+    card_h = int(round(_h * _screen_w / _w * _scale))
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:%dpx'></div>" % (shift, src,
                  canvas2.PROFILES[profile]["screen_w"]))
