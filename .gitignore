@@ -49,3 +49,5 @@ app.*.map.json
 
 # internal generator metadata
 meta.json
+
+test/failures/
