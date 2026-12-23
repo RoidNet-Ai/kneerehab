@@ -115,6 +115,21 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     # neither may override the crop: the floor left blank paper under the Apple
     # cards, and the cap clipped the bottom fifth off every Play frame. A card
     # that does not fit is a composition error, so it is refused here.
+    # The same rule in the other dimension: the card's width must be the width the
+    # capture is drawn at, which is screen_w scaled by phone_scale. They agreed by
+    # coincidence on every canvas until the profile started moving, and a card
+    # narrower than its capture draws the screen wider than the card and cuts the
+    # sides - the defect that made the App Store capture 2% too large and the Play
+    # one 25% too large. Refuse rather than fit.
+    drawn_w = pr["screen_w"] * phone_scale
+    if abs(drawn_w - pr["phone_w"]) > 1:
+        raise SystemExit(
+            "card width: the capture is drawn %d px wide, the card is %d - set "
+            "phone_scale to phone_w / screen_w (%.4f), or the height that would fit "
+            "is %d px" % (int(round(drawn_w)), int(pr["phone_w"]),
+                          pr["phone_w"] / float(pr["screen_w"]),
+                          int(round(pr["phone_w"] / drawn_w * phone_h)) if phone_h else 0))
+
     if phone_h is None:
         phone_h = cap
     else:
