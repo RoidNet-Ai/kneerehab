@@ -78,7 +78,7 @@ FRAMES = [
         capture="about",
         stores=("apple",),
         offset={"apple": (160, 160)},
-        bottom={"apple": (2340, 2240), "ipad": (2246, 2297)},
+        bottom={"apple": (2340, 2160), "ipad": (2246, 2297)},
         cap_en="Where the guidance comes from, and where the app stops",
         cap_ar="من أين جاء الإرشاد، وأين يتوقف التطبيق",
     ),
