@@ -64,7 +64,18 @@ class AboutPage extends StatelessWidget {
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(sourceLabel(source, lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-              subtitle: Text(source.url, maxLines: 2, overflow: TextOverflow.ellipsis),
+              // An LTR run inside an RTL paragraph: the URL is laid out left to
+              // right so its own characters stay in order, and the trailing
+              // slash stays at the end. Left in the paragraph's direction, a
+              // neutral character at the end of the run is placed by the RTL
+              // context and the URL renders as "/https://..." - every character
+              // present, the address looking broken. textAlign keeps it on the
+              // side the subtitle sat on before.
+              subtitle: Text(source.url,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: TextDirection.ltr,
+                  textAlign: lang == 'ar' ? TextAlign.right : TextAlign.left),
               trailing: const Icon(Icons.open_in_new, size: 18),
               onTap: () async {
                 final uri = Uri.tryParse(source.url);
