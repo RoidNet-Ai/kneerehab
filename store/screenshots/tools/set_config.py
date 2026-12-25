@@ -34,7 +34,7 @@ APP = {
     "palette": dict(primary="#3A6EA5", paper="#F7F8FA", accent="#2C5580", ink="#14202B"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "b39bd5d",
+    "captures_commit": "35f5585",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -138,9 +138,22 @@ FRAMES = [
         capture="about",
         stores=("play",),
         offset={"play": (160, 160)},
-        bottom={"play": (1780, 1640)},
+        bottom={"play": (1780, 1540)},
         cap_en="Built on NHS recovery guidance",
         cap_ar="مبني على إرشادات هيئة الصحة البريطانية",
+    ),
+    # The sources, on their own: the Play canvas is 640 dp and the about page
+    # runs past it, so one frame cannot hold both the headline and the list. The
+    # window opens just above the heading and closes in the paper under the last
+    # URL - the page's own 32 dp bottom padding, which the capture now reaches.
+    # App Store does not need it: its about frame already carries all six.
+    dict(
+        capture="about_sources",
+        stores=("play",),
+        offset={"play": (240, 250)},
+        bottom={"play": (1815, 1830)},
+        cap_en="Every source, with its link",
+        cap_ar="كل مصدر ورابطه",
     ),
 ]
 
