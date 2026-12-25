@@ -373,6 +373,23 @@ void main() {
       await pumpPage(AboutPage(state: state));
       await shot('about');
 
+      // The Play canvas is 640 dp tall and the about page runs past it: the
+      // sources block sits below the fold, and the capture taken at the top of
+      // the page stopped inside its first URL. A second capture, scrolled to the
+      // end of the page, holds the block and the paper over it. Shot in every
+      // layout so the same name exists for all three, but only the Play frames
+      // are cut from it.
+      // Four separate drags, not one long one: a single gesture of a few
+      // thousand dp stops short of the end of the scroll (measured: 28 dp of the
+      // page's own bottom padding stayed below the edge), and the frame then
+      // ends flush against the last URL. Each drag settles before the next.
+      for (var i = 0; i < 4; i++) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      drain();
+      await shot('about_sources');
+
       // The home screen's lower half: the signature exercises, the progress
       // card and the quick actions under them.
       await pumpPage(HomePage(state: state));
