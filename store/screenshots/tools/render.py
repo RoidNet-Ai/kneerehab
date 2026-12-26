@@ -92,6 +92,9 @@ def frame(shot_cfg, lang, out, profile="apple"):
         # The tablet layout puts the heading at different rows than the phone one, so
         # a phone offset does not carry over: each frame has its own measured band.
         offset = getattr(cfg, "IPAD_OFFSETS", {}).get(key, offset)
+        # A tablet crop can need a different bottom as well as a different top: the
+        # row that closes the phone frame can land inside a row's ink on the tablet.
+        bottom = getattr(cfg, "IPAD_BOTTOMS", {}).get(key, bottom)
     src = capture_path(capture, lang, tablet=(profile == "ipad"), play=(profile == "play"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)

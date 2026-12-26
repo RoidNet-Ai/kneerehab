@@ -212,6 +212,16 @@ IPAD_OFFSETS = {
     ("ipad", "program_b", "en"): 120,
 }
 
+# iPad crop bottoms, where the tablet crop has to close on a different row than the
+# phone one. Measured on the 2064 x 2752 captures at the same commit as the offsets.
+# ipad/en/02 opened at 120 and closed at 2325, which is inside the ink of the
+# 'Straight leg raises ten, twice' row (bands: 2186-2221, 2298-2333, 2410-2445), so
+# the card's own bottom edge cut the row's glyphs. 2370 sits in the blank band
+# 2334-2409: 37 rows clear above, 40 below, the row above it whole.
+IPAD_BOTTOMS = {
+    ("ipad", "program", "en"): 2370,
+}
+
 # The unit every offset above is measured in. Two apps, two units, one name:
 #
 #   capture_row  the frame crops the capture with PIL, so the number is a row of

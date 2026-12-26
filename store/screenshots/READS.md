@@ -51,16 +51,21 @@ Read against the committed files at e642db1 (main, 26 Dec 09:03).
 | ipad/ar/03.png | Instinct Agent | 2026-12-26 | card top 420px + card bottom 200px | clean | canvas to the edge, content ends above it |
 | ipad/ar/04.png | Instinct Agent | 2026-12-26 | card top 420px + card bottom 200px | clean | card closes above the edge |
 | ipad/en/01.png | Instinct Agent | 2026-12-26 | card top 420px + card bottom 200px | clean | log row whole ('18 December 2026 ... Knee bend: 98'), card closes |
-| ipad/en/02.png | Instinct Agent | 2026-12-26 | card top 420px + card bottom 200px | sliced | 'Straight leg raises ten, twice' has its glyph bottoms cut by the card's own bottom border at y=2689 of 2752, 63px above the frame edge; ink runs to 2px of that border |
+| ipad/en/02.png | Instinct Agent | 2026-12-26 | card top 420px + card bottom 200px | clean | re-shot at a crop bottom of 2370: the 'Straight leg raises ten, twice' row is whole with 37 rows of paper under it and the card closes 28px above the frame edge |
 | ipad/en/03.png | Instinct Agent | 2026-12-26 | card top 420px + card bottom 200px | clean | canvas to the edge, content ends above it |
 | ipad/en/04.png | Instinct Agent | 2026-12-26 | card top 420px + card bottom 200px | clean | card closes above the edge |
 
-Counts: 30 frames, 30 read, 26 clean, 3 continuing, 1 sliced, 0 unread.
+Counts: 30 frames, 30 read, 27 clean, 3 continuing, 0 sliced, 0 unread.
 
-The one sliced frame: ipad/en/02 ends inside a card whose own bottom border sits 63px above the
-frame edge, and its last row, 'Straight leg raises ten, twice', has its glyph bottoms cut by that
-border - measured on the committed png, not judged: the card's bottom border is the row at y=2689 of
-2752, and the row's ink runs to within 2px of it. It is not a crop and not a frame-edge cut, so a
-re-shoot alone would not close it: the card is one row shorter than its content, and the fix is to
-size the card to its rows (this repo does carry the composer, canvas2.py reads data-card-cap) and
-re-shoot that one frame. Not done in this pass; recorded so the next person does not re-cut a band.
+The frame that was sliced, and what closed it: ipad/en/02 ended inside a card whose own bottom border
+sat 63px above the frame edge, with the last row's glyphs cut by that border - the card's bottom was
+the row at y=2689 of 2752 and the row's ink ran to within 2px of it. Measured on the capture, the
+cause was the crop's bottom: 2325 landed inside the ink band 2298-2333 (bands above it: 2186-2221 and
+2410-2445), so the crop itself ended mid-row and the card was sized to the crop.
+
+Closed with a tablet-only bottom rather than a hand-cut: IPAD_BOTTOMS in set_config, and render.py now
+applies it the way it already applied IPAD_OFFSETS. The crop closes at 2370, in the blank band
+2334-2409 - 37 rows clear above, 40 below - so the row above it is whole. The card is 1744 tall
+against a cap of 1820 and ends 28px above the frame's bottom edge. Re-read after the re-shoot: top band
+unchanged (app name whole above the card); bottom band shows the checklist row whole with paper under
+it and the card closing inside the canvas.
