@@ -13,10 +13,12 @@ void main() {
     Billing.debugPackages = null;
   });
 
-  test('no ids in the build means no ad is requested', () {
-    expect(AdConfig.isConfigured, isFalse,
-        reason: 'a build without a real banner unit id must request nothing');
-    expect(AdConfig.bannerUnitId, isEmpty);
+  test('real AdMob ids are pinned in the build', () {
+    expect(AdConfig.isConfigured, isTrue,
+        reason: 'pinned real app/unit ids must configure all ad formats');
+    expect(AdConfig.bannerUnitId,
+        startsWith('ca-app-pub-1953373847953177/'));
+    expect(AdConfig.appId, startsWith('ca-app-pub-1953373847953177~'));
   });
 
   test('the ad request is non-personalised by construction', () {
