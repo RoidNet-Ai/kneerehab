@@ -1,29 +1,34 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
+import 'fullscreen_ads.dart';
+import 'rewarded_ad.dart';
 
-/// How far the ads path got. A banner shows only in [ready].
-enum AdsState { unconfigured, initFailed, ready }
+/// How far the ads path got. The app shows an ad only in [ready].
+enum AdsState { unconfigured, consentFailed, consentDenied, initFailed, ready }
 
-/// The ads SDK, started once and never allowed to break the app.
-///
-/// No consent form is loaded: the request is non-personalised (see
-/// [AdConfig.nonPersonalized]) and the apps are published in Arabic-speaking
-/// markets. If one is ever published in the EEA or the UK, the UMP form has to
-/// be added before that release; the decision is written down in docs.
+/// Consent, then the ads SDK, awaited and handled. Never throws: an
+/// unconfigured, refused or failing build runs with ads off.
 class AdsInit {
   AdsInit._();
 
   static final ValueNotifier<bool> ready = ValueNotifier<bool>(false);
+  static final Completer<void> _ready = Completer<void>();
+
   static AdsState state = AdsState.unconfigured;
+  static DateTime? lastFullscreenDismissedAt;
   static String? error;
 
-  static String get logLine =>
-      error == null ? 'Ads: ${state.name}' : 'Ads: ${state.name} $error';
+  static Future<void> whenReady() =>
+      ready.value ? Future<void>.value() : _ready.future;
 
-  /// Never throws. A build with no ids, no network or a failing SDK runs with
-  /// ads off and every screen unchanged.
+  static const String logTag = 'AdsInit';
+  static String get logLine =>
+      error == null ? '$logTag: ${state.name}' : '$logTag: ${state.name} $error';
+
   static Future<AdsState> start() async {
     ready.value = false;
     error = null;
@@ -33,15 +38,45 @@ class AdsInit {
       return state;
     }
     try {
+      final consent = Completer<void>();
+      ConsentInformation.instance.requestConsentInfoUpdate(
+        ConsentRequestParameters(),
+        () {
+          if (!consent.isCompleted) consent.complete();
+        },
+        (FormError e) {
+          error = e.message;
+          if (!consent.isCompleted) consent.complete();
+        },
+      );
+      await consent.future;
+      if (await ConsentInformation.instance.isConsentFormAvailable()) {
+        await ConsentForm.loadAndShowConsentFormIfRequired((FormError? e) {
+          if (e != null) error = e.message;
+        });
+      }
+      if (!await ConsentInformation.instance.canRequestAds()) {
+        state = AdsState.consentDenied;
+        debugPrint(logLine);
+        return state;
+      }
       await MobileAds.instance.initialize();
       state = AdsState.ready;
       ready.value = true;
+      // Preload fullscreen + rewarded once, so each format is ready at its
+      // natural moment instead of loading in a loop at show time.
+      FullscreenAds.preload();
+      RewardedAds.preload();
+      if (!_ready.isCompleted) _ready.complete();
+      debugPrint(logLine);
+      return state;
     } catch (e) {
       error = '$e';
       state = AdsState.initFailed;
       ready.value = false;
+      debugPrint(logLine);
+      return state;
     }
-    debugPrint(logLine);
-    return state;
   }
 }
+

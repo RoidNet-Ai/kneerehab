@@ -9,7 +9,7 @@ void main() {
     expect(decision.action, Progression.advance);
     expect(decision.reasonEn, contains('3 out of 10'));
     expect(decision.reasonEn, contains('tolerable'));
-    expect(decision.nextEn, contains('next stage'));
+    expect(decision.nextEn, contains('stage your team approved'));
     expect(decision.reasonAr, contains('3'));
     expect(decision.nextAr, contains('المرحلة التالية'));
   });
@@ -25,7 +25,7 @@ void main() {
     expect(decision.action, Progression.hold);
     expect(decision.reasonEn, contains('4 out of 10'));
     expect(decision.reasonEn, contains('past the 3'));
-    expect(decision.nextEn, contains('Repeat this stage'));
+    expect(decision.nextEn, contains('General information'));
     expect(decision.reasonAr, contains('4'));
     expect(decision.nextAr, contains('أعد هذه المرحلة'));
   });
@@ -41,7 +41,7 @@ void main() {
     expect(decision.action, Progression.stepBack);
     expect(decision.reasonEn, contains('7 out of 10'));
     expect(decision.reasonEn, contains('rose from 5'));
-    expect(decision.nextEn, contains('Go back one stage'));
+    expect(decision.nextEn, contains('ease back'));
     expect(decision.reasonAr, contains('7'));
     expect(decision.nextAr, contains('عد مرحلة واحدة'));
   });
@@ -70,8 +70,8 @@ void main() {
     expect(decision.action, Progression.rest);
     expect(decision.reasonEn, contains('Swelling scored 8'));
     expect(decision.reasonEn, contains('elevated'));
-    expect(decision.nextEn, contains('Rest today'));
-    expect(decision.nextEn, contains('under tomorrow'));
+    expect(decision.nextEn, contains('General information'));
+    expect(decision.nextEn, contains('does not decide for you'));
     expect(decision.reasonAr, contains('8'));
     expect(decision.nextAr, contains('ارتح اليوم'));
   });

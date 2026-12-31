@@ -1,4 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:clock/clock.dart';
+
+import 'core/monetize/fullscreen_ads.dart';
+import 'core/monetize/paywall.dart';
 
 import 'core/l10n/strings.dart';
 import 'core/state/app_state.dart';
@@ -6,10 +11,36 @@ import 'data/app_spec.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/home_page.dart';
 
-class AppRoot extends StatelessWidget {
+class AppRoot extends StatefulWidget {
   const AppRoot({super.key, required this.state});
-
   final AppState state;
+  @override
+  State<AppRoot> createState() => _AppRootState();
+}
+
+class _AppRootState extends State<AppRoot> with WidgetsBindingObserver {
+  bool _resumed = true;
+  DateTime? _backgroundAt;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final resumed = state == AppLifecycleState.resumed;
+    if (!resumed) _backgroundAt = clock.now();
+    if (resumed && !_resumed && _backgroundAt != null) {
+      FullscreenAds.maybeShowAppOpen(clock.now().difference(_backgroundAt!));
+    }
+    _resumed = resumed;
+  }
+  AppState get state => widget.state;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +83,7 @@ class _FirstRunGate extends StatefulWidget {
 }
 
 class _FirstRunGateState extends State<_FirstRunGate> {
+  DateTime? _lastBack;
   @override
   void initState() {
     super.initState();
@@ -77,8 +109,28 @@ class _FirstRunGateState extends State<_FirstRunGate> {
       ),
     );
     await widget.state.completeOnboarding();
+    if (mounted) await showPaywall(context, lang: widget.state.lang);
   }
 
   @override
-  Widget build(BuildContext context) => HomePage(state: widget.state);
+  Widget build(BuildContext context) => PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          final now = clock.now();
+          if (_lastBack != null &&
+              now.difference(_lastBack!) < const Duration(seconds: 2)) {
+            SystemNavigator.pop();
+            return;
+          }
+          _lastBack = now;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(t('exit_again', widget.state.lang)),
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        },
+        child: HomePage(state: widget.state),
+      );
 }

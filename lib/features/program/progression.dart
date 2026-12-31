@@ -96,9 +96,9 @@ ProgressionDecision decideProgression({
           'elevated, so this is treated as a session that was too much.',
       reasonAr: 'التورم $swelling من 10 والألم بعد الجلسة $pain. تقول النشرة إن '
           'التورم يجب أن يخف عند رفع الساق، لذا يُعد هذا اليوم جهداً زائداً.',
-      nextEn: 'Rest today: elevate the leg and ice for up to ten minutes at a '
-          'time. If the swelling settles and the pain is $tolerablePain or '
-          'under tomorrow, do this same stage again.',
+      nextEn: 'General information: many leaflets suggest rest, elevation and '
+          'ice, and checking with your team before the next session. '
+          'This app does not decide for you.',
       nextAr: 'ارتح اليوم: ارفع الساق وضع الثلج حتى عشر دقائق في المرة. إن خف '
           'التورم وكان الألم $tolerablePain أو أقل غداً، فأعد المرحلة نفسها.',
     );
@@ -116,9 +116,9 @@ ProgressionDecision decideProgression({
       reasonAr: 'الألم بعد الجلسة الأخيرة $pain من 10$rise. تقول النشرة إن عليك '
           'التخفيف عند الألم الشديد، لذا يعود البرنامج مرحلة إلى الوراء بدل '
           'الاستمرار.',
-      nextEn: 'Go back one stage and do it at the effort that kept the pain at '
-          '$tolerablePain or under. When a stage leaves you at $tolerablePain '
-          'or under for two sessions running, the plan moves you forward again.',
+      nextEn: 'General information: leaflets say to ease back with severe pain '
+          'and contact your team if it does not settle. This app does not '
+          'decide your stage for you.',
       nextAr: 'عد مرحلة واحدة وأدّها بجهد يبقي الألم عند $tolerablePain أو أقل. '
           'وحين تبقى بعد المرحلة عند $tolerablePain أو أقل في جلستين متتاليتين '
           'يتقدّم بك البرنامج من جديد.',
@@ -137,8 +137,9 @@ ProgressionDecision decideProgression({
       reasonAr: 'الألم بعد الجلسة الأخيرة $pain من 10$rise، وهو أعلى من '
           '$tolerablePain الذي يتقدّم عنده البرنامج. هذا ليس إنذاراً بحد ذاته، '
           'وليس ضوءاً أخضر كذلك.',
-      nextEn: 'Repeat this stage once. If the next session leaves you at '
-          '$tolerablePain or under, the plan moves you forward.',
+      nextEn: 'General information: many people repeat a stage when pain is '
+          'above the tolerable range. Check with your team; this app does '
+          'not decide for you.',
       nextAr: 'أعد هذه المرحلة مرة واحدة. وإن انتهت الجلسة التالية عند '
           '$tolerablePain أو أقل، تقدّم بك البرنامج.',
     );
@@ -150,11 +151,12 @@ ProgressionDecision decideProgression({
   return ProgressionDecision(
     action: Progression.advance,
     reasonEn: 'Pain after the last session was $pain out of 10$rise, inside the '
-        'tolerable range the leaflet describes. That is the signal to add load.',
+        'tolerable range the leaflet describes. Only your team can say when '
+        'to change stage; this is general information, not advice for you.',
     reasonAr: 'الألم بعد الجلسة الأخيرة $pain من 10$rise، وهو داخل المدى '
         'المحتمل الذي تصفه النشرة. وهذه هي الإشارة إلى زيادة الحمل.',
-    nextEn: 'Move to the next stage, and keep the pain at $tolerablePain or '
-        'under while you do it.',
+    nextEn: 'Keep following the stage your team approved. Ask them before '
+        'moving on or adding load.',
     nextAr: 'انتقل إلى المرحلة التالية، وأبقِ الألم عند $tolerablePain أو أقل '
         'أثناء أدائها.',
   );

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/monetize/fullscreen_ads.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
@@ -40,6 +41,7 @@ class _LogPageState extends State<LogPage> {
       note: _note.text.trim(),
     );
     await widget.state.addEntry(entry);
+    FullscreenAds.maybeShowInterstitial();
     if (!mounted) return;
     setState(() {
       for (final field in spec.logFields) {

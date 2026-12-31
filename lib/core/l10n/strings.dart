@@ -79,8 +79,8 @@ const Map<String, Map<String, String>> uiStrings = {
   'of_word': {'en': 'of', 'ar': 'من'},
   'pro_title': {'en': 'Pro', 'ar': 'برو'},
   'pro_body': {
-    'en': 'One payment, kept. No ads, and the appointment sheet.',
-    'ar': 'دفعة واحدة تبقى معك. بلا إعلانات، ومعها ورقة الموعد.'
+    'en': 'No ads, and the appointment sheet.',
+    'ar': 'بلا إعلانات، ومعها ورقة الموعد.'
   },
   'pro_no_ads': {'en': 'No ads anywhere in the app', 'ar': 'بلا إعلانات في التطبيق'},
   'pro_sheet': {
@@ -96,6 +96,34 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'pro_thanks': {'en': 'Pro is on. Thank you.', 'ar': 'تم تشغيل برو. شكراً لك.'},
   'not_now': {'en': 'Not now', 'ar': 'ليس الآن'},
+  'exit_again': {'en': 'Press back again to exit', 'ar': 'اضغط مرة ثانية للخروج'},
+  'discount_title': {'en': 'Special offer', 'ar': 'عرض خاص'},
+  'discount_body': {
+    'en': 'A lower price for Pro, for a short time.',
+    'ar': 'سعر أقل للنسخة الكاملة، لفترة قصيرة.'
+  },
+  'watch_video': {
+    'en': 'Watch a video: open the sheet once',
+    'ar': 'شاهد فيديو: افتح الورقة مرة واحدة'
+  },
+  'watch_video_body': {
+    'en': 'Watch a short video to open the appointment sheet one time, free.',
+    'ar': 'شاهد فيديو قصيراً لفتح ورقة الموعد مرة واحدة مجاناً.'
+  },
+  'reward_thanks': {
+    'en': 'The sheet is open for one view. Thank you.',
+    'ar': 'الورقة مفتوحة لعرض واحد. شكراً لك.'
+  },
+  'reward_failed': {
+    'en': 'The video is not ready. Try again in a moment.',
+    'ar': 'الفيديو غير جاهز الآن. حاول بعد قليل.'
+  },
+  'restore_purchases': {'en': 'Restore purchases', 'ar': 'استعادة المشتريات'},
+  'email_support': {'en': 'Email support', 'ar': 'مراسلة الدعم بالبريد'},
+  'whatsapp': {'en': 'WhatsApp', 'ar': 'واتساب'},
+  'privacy_policy': {'en': 'Privacy policy', 'ar': 'سياسة الخصوصية'},
+  'terms_of_use': {'en': 'Terms of use', 'ar': 'شروط الاستخدام'},
+  'rate_app': {'en': 'Rate the app', 'ar': 'قيّم التطبيق'},
   'sheet_title': {'en': 'Appointment sheet', 'ar': 'ورقة الموعد'},
   'sheet_tile_body': {
     'en': 'Your record gathered into one page to read out or hand over',
@@ -124,8 +152,8 @@ const Map<String, Map<String, String>> uiStrings = {
     'ar': 'كل ما سجلته يبقى مجاناً ويبقى على هذا الهاتف. الورقة تأخذ هذا السجل وترتبه لموعد طبي: التواريخ والقيم والأدوية والأسئلة الجديرة بالطرح.'
   },
   'ads_note': {
-    'en': 'The free version shows one banner ad. It is non-personalised: no profile, no tracking, and nothing you log is sent with it.',
-    'ar': 'النسخة المجانية تعرض إعلاناً واحداً أسفل الشاشة. وهو غير مخصص: بلا ملف تعريفي وبلا تتبع، ولا يُرسل معه أي شيء تسجله.'
+    'en': 'The free version shows ads. They are non-personalised: no profile, no tracking, and nothing you log is sent with them.',
+    'ar': 'النسخة المجانية تعرض إعلانات غير مخصصة: بلا ملف تعريفي وبلا تتبع، ولا يُرسل معها أي شيء تسجله.'
   },
   'deleted': {'en': 'Entry deleted.', 'ar': 'حُذف السجل.'},
   'undo': {'en': 'Undo', 'ar': 'تراجع'},

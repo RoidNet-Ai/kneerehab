@@ -149,14 +149,14 @@ class _ProgressionCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                ar ? 'ما تقوله جلستك الأخيرة' : 'What your last session says',
+                ar ? 'جلستك الأخيرة بمعلومات عامة' : 'Your last session, in general terms',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 6),
               Text(
                 ar
-                    ? 'سجّل الألم بعد أول جلسة، وسيقرأ التطبيق الرقم ويخبرك هل تتقدم أو تثبت أو تعود مرحلة، مع السبب.'
-                    : 'Log the pain after your first session and the app reads the number: it tells you whether to climb, hold or go back a stage, and why.',
+                    ? 'سجّل الألم بعد الجلسة لترى معلومات عامة بجانب سجلك. فريقك وحده ينصحك بما يناسبك.'
+                    : 'Log pain after a session to see general leaflet information beside your record. Only your team can advise you.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -181,10 +181,10 @@ class _ProgressionCard extends StatelessWidget {
       Progression.rest => scheme.error,
     };
     final headline = switch (decision.action) {
-      Progression.advance => ar ? 'تتقدّم مرحلة' : 'Move up a stage',
-      Progression.hold => ar ? 'أعد هذه المرحلة' : 'Repeat this stage',
-      Progression.stepBack => ar ? 'ارجع مرحلة' : 'Go back a stage',
-      Progression.rest => ar ? 'ارتح اليوم' : 'Rest today',
+      Progression.advance => ar ? 'معلومات عامة عن التقدم' : 'General information',
+      Progression.hold => ar ? 'معلومات عامة عن الثبات' : 'General information',
+      Progression.stepBack => ar ? 'خفف واتصل بفريقك' : 'Ease back, ask your team',
+      Progression.rest => ar ? 'راحة ومعلومات عامة' : 'Rest: general information',
     };
     return Card(
       color: tone.withValues(alpha: 0.07),
@@ -199,7 +199,7 @@ class _ProgressionCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    ar ? 'ما تقوله جلستك الأخيرة' : 'What your last session says',
+                    ar ? 'جلستك الأخيرة بمعلومات عامة' : 'Your last session, in general terms',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
