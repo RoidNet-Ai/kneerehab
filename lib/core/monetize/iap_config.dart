@@ -29,8 +29,8 @@ class IapConfig {
     lifetimeDiscount,
   ];
 
-  static const String _androidKey = String.fromEnvironment('RC_ANDROID_KEY');
-  static const String _iosKey = String.fromEnvironment('RC_IOS_KEY');
+  static const String _androidKey = String.fromEnvironment('RC_ANDROID_KEY', defaultValue: 'goog_ZtbTQpFfBnbOzlcvGMmaYYfrsNx');
+  static const String _iosKey = String.fromEnvironment('RC_IOS_KEY', defaultValue: 'appl_NOMmlmBoBuCvDZerxSEWmYEobJW');
 
   static String get revenueCatApiKey =>
       (defaultTargetPlatform == TargetPlatform.iOS ? _iosKey : _androidKey).trim();
