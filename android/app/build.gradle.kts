@@ -24,9 +24,12 @@ val hasReleaseKey = keystorePropertiesFile.exists() &&
 // crash in the SDK's init provider. The test publisher is safe because
 // AdConfig refuses to request an ad on it, so a build with no real id shows
 // no ads at all.
+// Pinned by .github/scripts/pin_admob.py from the live AdMob record
+val pinnedAdmobAppId = "ca-app-pub-1953373847953177~6371320151"
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID")
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?)
+        ?: pinnedAdmobAppId.takeIf { it.isNotEmpty() }
         ?: run {
                 // Conditional on purpose. Twenty-five apps in this fleet have no AdMob record
                 // yet, so a missing id there would stop every build of every variant with nothing
