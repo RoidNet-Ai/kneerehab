@@ -5,12 +5,21 @@ import '../../data/app_spec.dart';
 import '../l10n/strings.dart';
 import 'billing.dart';
 
-Future<void> showPaywall(BuildContext context, {required String lang}) {
-  return showModalBottomSheet<void>(
+/// First paywall; closing it immediately shows the discount offer with
+/// real discount products/prices; closing that goes home.
+Future<void> showPaywall(BuildContext context, {required String lang}) async {
+  final bought = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (_) => PaywallSheet(lang: lang),
+  );
+  if (bought == true || !context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => PaywallSheet(lang: lang, discount: true),
   );
 }
 
@@ -19,8 +28,9 @@ Future<void> showPaywall(BuildContext context, {required String lang}) {
 /// When the store is not configured the sheet says so and offers nothing to
 /// buy, rather than showing a dead button or a price it does not know.
 class PaywallSheet extends StatefulWidget {
-  const PaywallSheet({super.key, required this.lang});
+  const PaywallSheet({super.key, required this.lang, this.discount = false});
   final String lang;
+  final bool discount;
 
   @override
   State<PaywallSheet> createState() => _PaywallSheetState();
@@ -34,7 +44,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
   @override
   void initState() {
     super.initState();
-    Billing.packages().then((value) {
+    Billing.packages(discount: widget.discount).then((value) {
       if (!mounted) return;
       setState(() {
         _packages = value;
@@ -49,7 +59,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (!ok) return;
-    Navigator.of(context).pop();
+    Navigator.of(context).pop(true);
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(t('pro_thanks', widget.lang))));
   }
@@ -59,7 +69,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
     final ok = await Billing.restore();
     if (!mounted) return;
     setState(() => _busy = false);
-    if (ok) Navigator.of(context).pop();
+    if (ok) Navigator.of(context).pop(true);
   }
 
   @override
@@ -94,9 +104,9 @@ class _PaywallSheetState extends State<PaywallSheet> {
               ),
             ),
             const SizedBox(height: 16),
-            Text(t('pro_title', lang), style: theme.textTheme.headlineSmall),
+            Text(t(widget.discount ? 'discount_title' : 'pro_title', lang), style: theme.textTheme.headlineSmall),
             const SizedBox(height: 6),
-            Text(spec.proHeadline(lang), style: theme.textTheme.bodyLarge),
+            Text(widget.discount ? t('discount_body', lang) : spec.proHeadline(lang), style: theme.textTheme.bodyLarge),
             const SizedBox(height: 14),
             for (final benefit in benefits)
               Padding(
@@ -137,7 +147,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
                 ),
             TextButton(
               onPressed: _busy ? null : _restore,
-              child: Text(t('pro_restore', lang)),
+              child: Text(t('restore_purchases', lang)),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(),

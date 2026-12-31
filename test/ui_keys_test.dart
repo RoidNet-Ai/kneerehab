@@ -19,7 +19,9 @@ const _genericKeys = {
   'sheet_tile_body', 'sheet_prepared', 'sheet_medicines', 'sheet_record',
   'sheet_ask', 'sheet_locked_title', 'sheet_locked_body', 'ads_note',
   'steps_word', 'pick_date', 'pick_date_f', 'example_clear_f', 'add_entry_f',
-  'read_more_f', 'share_report_f', 'open_source_f', 'items',
+  'read_more_f', 'share_report_f', 'open_source_f', 'items', 'exit_again', 'discount_title', 'discount_body', 'watch_video',
+  'watch_video_body', 'reward_thanks', 'reward_failed', 'restore_purchases',
+  'email_support', 'whatsapp', 'privacy_policy', 'terms_of_use', 'rate_app',
 };
 
 void main() {

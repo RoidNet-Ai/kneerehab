@@ -41,7 +41,9 @@ class _AdBannerState extends State<AdBanner> {
   }
 
   void _onChange() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    _load();
   }
 
   void _load() {
@@ -49,9 +51,11 @@ class _AdBannerState extends State<AdBanner> {
     final ad = BannerAd(
       size: AdSize.banner,
       adUnitId: AdConfig.bannerUnitId,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdConfig.nonPersonalized,
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          debugPrint('AdsInit: banner loaded');
+          debugPrint('AdsInit: banner loaded');
           if (!mounted) return;
           setState(() => _loaded = true);
         },

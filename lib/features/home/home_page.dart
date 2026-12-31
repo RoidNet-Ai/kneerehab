@@ -3,6 +3,10 @@ import 'package:clock/clock.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/monetize/ad_banner.dart';
+import '../../core/monetize/billing.dart';
+import '../../core/monetize/native_ad_card.dart';
+import '../../core/monetize/rewarded_ad.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
@@ -183,6 +187,41 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
+          ],
+          if (!Billing.isPro.value) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t('watch_video', lang),
+                        style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(t('watch_video_body', lang)),
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      onPressed: () async {
+                        final ok = await RewardedAds.show();
+                        if (ok) {
+                          final prefs = await SharedPreferences.getInstance();
+                          await prefs.setInt('sheet_rewarded_views',
+                              (prefs.getInt('sheet_rewarded_views') ?? 0) + 1);
+                        }
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(
+                                t(ok ? 'reward_thanks' : 'reward_failed', lang))));
+                      },
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: Text(t('watch_video', lang)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            NativeAdCard(lang: lang),
           ],
           SectionLabel(t('quick_actions', lang)),
           Card(

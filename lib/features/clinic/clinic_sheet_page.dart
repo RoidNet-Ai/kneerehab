@@ -6,6 +6,7 @@ import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
@@ -33,7 +34,14 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
     _load();
   }
 
+  bool _rewardedView = false;
   Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    final views = prefs.getInt('sheet_rewarded_views') ?? 0;
+    if (!Billing.isPro.value && views > 0) {
+      _rewardedView = true;
+      await prefs.setInt('sheet_rewarded_views', views - 1);
+    }
     if (!mounted) return;
     setState(() => _loading = false);
   }
@@ -147,7 +155,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
       body: AnimatedBuilder(
         animation: Billing.isPro,
         builder: (context, _) {
-          if (!Billing.isPro.value) {
+          if (!Billing.isPro.value && !_rewardedView && !_loading) {
             return ListView(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
               children: [

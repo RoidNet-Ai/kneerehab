@@ -11,7 +11,7 @@ const AppSpec spec = AppSpec(
   taglineAr: 'اثنا عشر أسبوعاً من الكرسي إلى الدرج',
   seedColor: Color(0xFF3A6EA5),
   introEn: 'A week-by-week rehabilitation plan after knee or hip replacement, with the daily exercises, the walking targets, the swelling rules and the warning signs that mean call the surgical team.',
-  introAr: 'خطة تأهيل أسبوعاً بأسبوع بعد تبديل الركبة أو الورك، مع التمارين اليومية وأهداف المشي وقواعد التورم والعلامات التي تعني اتصلي بالفريق الجراحي.',
+  introAr: 'خطة تأهيل أسبوعاً بأسبوع بعد تبديل الركبة أو الورك، مع التمارين اليومية وأهداف المشي وقواعد التورم والعلامات التي تعني اتصل بالفريق الجراحي.',
   hasSignature: true,
   hasSound: false,
   hasMedicines: false,
@@ -28,8 +28,8 @@ const AppSpec spec = AppSpec(
     'جلساتك ودرجات الألم في ورقة واحدة',
     'سجل البرنامج كاملاً',
   ],
-  signatureTitleEn: 'Your week, and whether it is working',
-  signatureTitleAr: 'أسبوعك، وهل ينفع',
+  signatureTitleEn: 'Your week, and your record at a glance',
+  signatureTitleAr: 'أسبوعك، وسجلك في لمحة',
   reportTitleEn: 'Recovery record',
   reportTitleAr: 'سجل التعافي',
   sections: [
@@ -94,14 +94,14 @@ const AppSpec spec = AppSpec(
         Item(
           titleEn: 'Ankle pumps, twenty each side',
           titleAr: 'تحريك الكاحل عشرين لكل جهة',
-          bodyEn: 'Push the foot away and pull it back. This is the circulation exercise and the clot prevention, and it starts on day one.',
-          bodyAr: 'ادفع القدم بعيداً واسحبها. هذا تمرين الدوران والوقاية من الجلطات ويبدأ من اليوم الأول.',
+          bodyEn: 'Push the foot away and pull it back. A gentle movement many teams ask for from day one. Do it only as your team instructed.',
+          bodyAr: 'ادفع القدم بعيداً واسحبها. حركة خفيفة يطلبها كثير من الفرق من اليوم الأول. مارسها فقط كما أرشدك فريقك.',
           source: Source('NHS: exercises after knee replacement', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
         ),
         Item(
           titleEn: 'Quadriceps squeeze, ten holds of five seconds',
           titleAr: 'ضغط الفخذ عشر مرات لخمس ثوان',
-          bodyEn: 'Press the back of the knee down into the bed and tighten the thigh. It is the exercise that gets the leg straight again.',
+          bodyEn: 'Press the back of the knee down into the bed and tighten the thigh. It helps you practise straightening the leg, within the guidance from your team.',
           bodyAr: 'اضغط خلف الركبة نحو السرير وشدّ الفخذ. هذا التمرين يعيد الساق مستقيمة.',
           source: Source('NHS: exercises after knee replacement', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
         ),
@@ -129,8 +129,8 @@ const AppSpec spec = AppSpec(
         Item(
           titleEn: 'Hip precautions after a hip replacement',
           titleAr: 'احتياطات الورك بعد التبديل',
-          bodyEn: 'No bending past ninety degrees, no crossing the legs, no twisting. These apply for six to twelve weeks and prevent dislocation.',
-          bodyAr: 'لا ثني أكثر من تسعين درجة ولا تشبيك الساقين ولا لفّ الجذع. تنطبق ستة إلى اثني عشر أسبوعاً وتمنع الخلع.',
+          bodyEn: 'No bending past ninety degrees, no crossing the legs, no twisting. Many teams ask for these for six to twelve weeks. Follow the rules from your own team.',
+          bodyAr: 'لا ثني أكثر من تسعين درجة ولا تشبيك الساقين ولا لفّ الجذع. يطلبها كثير من الفرق من ستة إلى اثني عشر أسبوعاً. اتبع قواعد فريقك.',
           source: Source('NHS: hip replacement recovery', 'https://www.nhs.uk/conditions/hip-replacement/recovery/'),
         ),
         Item(
@@ -173,8 +173,8 @@ const AppSpec spec = AppSpec(
         Item(
           titleEn: 'Week six to twelve: strength and endurance',
           titleAr: 'الأسبوع السادس إلى الثاني عشر: القوة والتحمل',
-          bodyEn: 'Add resistance, longer walks, and the return to driving when the surgeon allows it. Strength is what prevents the limp.',
-          bodyAr: 'أضف مقاومة ومشياً أطول والعودة للقيادة حين يسمح الجراح. القوة هي ما يمنع العرج.',
+          bodyEn: 'Add resistance, longer walks, and the return to driving when the surgeon allows it. Strength work may help walking feel steadier.',
+          bodyAr: 'أضف مقاومة ومشياً أطول والعودة للقيادة حين يسمح الجراح. تمارين القوة قد تساعد على مشي أكثر ثباتاً.',
           source: Source('NHS: returning to activity', 'https://www.nhs.uk/conditions/knee-replacement/recovery/'),
         ),
         Item(
@@ -377,7 +377,7 @@ const AppSpec spec = AppSpec(
         Item(
           titleEn: 'Compression stockings, if prescribed',
           titleAr: 'الجوارب الضاغطة إن وُصفت',
-          bodyEn: 'They are for clot prevention and they only work if worn as instructed. Ask how long, and check the skin under them daily.',
+          bodyEn: 'Wear them only as your team instructed. Ask how long, and check the skin under them daily.',
           bodyAr: 'هي للوقاية من الجلطات ولا تعمل إلا إن لُبست كما أُوصي. اسأل عن المدة وافحص الجلد تحتها يومياً.',
           source: Source('NICE NG158: venous thromboembolism', 'https://www.nice.org.uk/guidance/ng158'),
         ),
@@ -693,6 +693,6 @@ const AppSpec spec = AppSpec(
     Source('NHS: DVT', 'https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/'),
     Source('NHS: Sepsis', 'https://www.nhs.uk/conditions/sepsis/'),
   ],
-  disclaimerEn: 'This app is a general rehabilitation plan and a personal record. It is not a medical device, it does not replace your surgeon or physiotherapist, and it does not give individual clinical advice. Follow the exercises your own team gave you, and call them for the warning signs listed.',
-  disclaimerAr: 'هذا التطبيق خطة تأهيل عامة وسجل شخصي. ليس جهازاً طبياً ولا يستبدل جراحك أو أخصائي العلاج الطبيعي ولا يقدم نصيحة طبية فردية. اتبع التمارين التي أعطاها فريقك، واتصل بهم عند العلامات التحذيرية المذكورة.',
+  disclaimerEn: 'General information and a personal record only. This app does not diagnose or treat any condition, is not a medical device, and does not replace your surgeon, doctor or physiotherapist. Do only the exercises your own team approved for you. Stop if pain is sharp or gets worse, and get urgent medical help for the warning signs listed.',
+  disclaimerAr: 'معلومات عامة وسجل شخصي فقط. هذا التطبيق لا يشخّص ولا يعالج أي حالة، وليس جهازاً طبياً، ولا يستبدل جراحك أو طبيبك أو أخصائي العلاج الطبيعي. مارس فقط التمارين التي وافق عليها فريقك لك. توقف إذا كان الألم حاداً أو ازداد، واطلب مساعدة طبية عاجلة عند العلامات التحذيرية المذكورة.',
 );

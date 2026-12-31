@@ -20,7 +20,7 @@ void main() {
   });
 
   test('the ad request is non-personalised by construction', () {
-    expect(AdConfig.nonPersonalized, isTrue,
+    expect(AdConfig.nonPersonalized.nonPersonalizedAds, isTrue,
         reason: 'the store forms declare tracking No and no ATT prompt is shown');
   });
 

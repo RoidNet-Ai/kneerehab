@@ -15,7 +15,7 @@ Knee and Hip Rehab Plan is twelve weeks of staged rehabilitation after a knee or
 
 It starts before the operation, because prehabilitation shortens the stay: strengthen the arms and the unoperated leg, learn the exercises while you are comfortable, set the house up, and arrange the first two weeks of help.
 
-Then the daily set, with the reason for each: ankle pumps for circulation and clot prevention, quadriceps squeezes to get the leg straight, heel slides for bend, sit to stand for the stairs, and the hip precautions that prevent dislocation.
+Then the daily set, with the reason for each: gentle ankle movements, quadriceps squeezes, heel slides, sit to stand, and common hip precautions, each explained in simple words.
 
 The program walks from the first days on the ward to strength and endurance at twelve weeks, and it explains what each stage is for: the wound and swelling in weeks one and two, ninety degrees of bend by week six, resistance and walking distance after that.
 
@@ -23,9 +23,9 @@ The warning signs are separate and blunt: calf pain or swelling, chest pain or b
 
 Log pain, swelling, minutes walked and knee bend. The summary is one page for the follow-up appointment.
 
-Works offline. No account and no cloud: your entries stay on the phone. The app carries one non-personalised banner ad, and the lifetime purchase removes it. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on the phone. The free version shows non-personalised ads. Pro (weekly, monthly, yearly or lifetime) removes the ads and opens the appointment sheet. English and Arabic with full right-to-left layout.
 
-This is a general plan and a record, not a medical device, and it does not replace your surgeon or physiotherapist.
+General information and a personal record only. It does not diagnose or treat any condition, is not a medical device, and does not replace your surgeon, doctor or physiotherapist. Do only exercises your own team approved, stop if pain is sharp or worsens, and get urgent help for warning signs.
 
 ## Arabic
 
@@ -48,9 +48,9 @@ Full description:
 
 سجّل الألم والتورم ودقائق المشي وثني الركبة. والملخص صفحة واحدة لموعد المتابعة.
 
-يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. يحمل التطبيق إعلاناً واحداً غير مخصص، والشراء لمرة واحدة يزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. النسخة المجانية تعرض إعلانات غير مخصصة. والنسخة الكاملة (أسبوعي أو شهري أو سنوي أو مدى الحياة) تزيل الإعلانات وتفتح ورقة الموعد. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
-هذه خطة عامة وسجل وليست جهازاً طبياً ولا تستبدل جراحك أو أخصائي العلاج الطبيعي.
+معلومات عامة وسجل شخصي فقط. لا يشخّص ولا يعالج أي حالة، وليس جهازاً طبياً، ولا يستبدل جراحك أو طبيبك أو أخصائي العلاج الطبيعي. مارس فقط التمارين التي وافق عليها فريقك، وتوقف إذا اشتد الألم، واطلب مساعدة عاجلة عند العلامات التحذيرية.
 
 ## Screenshot plan (phone, 8 shots per language)
 
@@ -66,8 +66,8 @@ Full description:
 ## Store declarations
 
 Health declaration: rehabilitation information and a personal record, no diagnosis, no individual advice. Data safety: all data stays on device; nothing collected, nothing shared.
-Contains ads: yes, one banner, non-personalised (no profile, no tracking).
-In-app purchases: yes, one lifetime product (Pro) that removes the ads and opens the appointment sheet.
+Contains ads: yes, banner/interstitial/app-open/native/rewarded, non-personalised (no profile, no tracking).
+In-app purchases: Pro weekly 2.99, monthly 5.99, yearly 29.99, lifetime 49.99 USD; welcome discount yearly 19.99, lifetime 34.99 USD. Removes ads and opens the appointment sheet.
 Tracking: no. ATT prompt: none, because nothing is tracked across apps or sites.
 Privacy policy required before upload.
 

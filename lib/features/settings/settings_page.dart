@@ -6,6 +6,8 @@ import '../../core/monetize/paywall.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../about/about_page.dart';
+import '../../core/config/app_config.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../clinic/clinic_sheet_page.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -123,6 +125,69 @@ class SettingsPage extends StatelessWidget {
                 },
                 child: Text(t('delete', lang)),
               ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.restore_outlined),
+                  title: Text(t('restore_purchases', lang)),
+                  onTap: () async {
+                    await Billing.restore();
+                  },
+                ),
+                if (lang == 'ar')
+                  ListTile(
+                    leading: const Icon(Icons.chat_outlined),
+                    title: Text(t('whatsapp', lang)),
+                    onTap: () => launchUrl(
+                        Uri.parse(AppConfig.getWhatsappUrl(lang)),
+                        mode: LaunchMode.externalApplication),
+                  )
+                else ...[
+                  ListTile(
+                    leading: const Icon(Icons.mail_outline),
+                    title: Text(t('email_support', lang)),
+                    onTap: () => launchUrl(Uri.parse(
+                        'mailto:info@roidnet.com?subject=Knee%20%26%20Hip%20Rehab%20Plan%20support')),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.chat_outlined),
+                    title: Text(t('whatsapp', lang)),
+                    onTap: () => launchUrl(
+                        Uri.parse(
+                            'https://wa.me/${AppConfig.whatsappNumber}?text=${Uri.encodeComponent('Hello, I need help with the Knee & Hip Rehab Plan app.')}'),
+                        mode: LaunchMode.externalApplication),
+                  ),
+                ],
+                ListTile(
+                  leading: const Icon(Icons.star_outline),
+                  title: Text(t('rate_app', lang)),
+                  onTap: () => launchUrl(
+                      Uri.parse(
+                          'https://play.google.com/store/apps/details?id=com.roidnet.kneerehab'),
+                      mode: LaunchMode.externalApplication),
+                ),
+                ListTile(
+                  title: Text(t('privacy_policy', lang)),
+                  onTap: () => launchUrl(
+                      Uri.parse(AppConfig.privacyPolicyUrl),
+                      mode: LaunchMode.externalApplication),
+                ),
+                ListTile(
+                  title: Text(t('terms_of_use', lang)),
+                  onTap: () => launchUrl(Uri.parse(AppConfig.termsOfUseUrl),
+                      mode: LaunchMode.externalApplication),
+                ),
+                ListTile(
+                  title: const Text('RoidNet'),
+                  subtitle: const Text('roidnet.com'),
+                  onTap: () => launchUrl(Uri.parse(AppConfig.website),
+                      mode: LaunchMode.externalApplication),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),

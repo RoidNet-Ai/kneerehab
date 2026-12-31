@@ -37,7 +37,10 @@ jobs:
         # --update-goldens is not optional: without it the test compares the
         # frames it draws against the committed set and fails on the drift we
         # are here to fix.
-        run: flutter test test/store_shots_test.dart --update-goldens --dart-define=CAPTURE_MODE=true
+        run: |
+          flutter test test/store_shots_test.dart --update-goldens --dart-define=CAPTURE_MODE=true
+          flutter test test/about_arabic_source_test.dart --update-goldens
+          mkdir -p store/captures/goldens && cp test/goldens/*.png store/captures/goldens/
       - name: What was captured
         run: ls -l store/captures | head -40 && echo "count=$(ls store/captures | wc -l)"
       - uses: actions/upload-artifact@v4
