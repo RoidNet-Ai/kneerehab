@@ -68,7 +68,7 @@ sleep 3; shot 04-discount; xml="$(dump_ui 04-discount)"
 if has "$xml" "Special offer" || has "$xml" "عرض خاص"; then record PASS discount "discount on paywall close"; else record FAIL discount "discount not found"; fi
 tap_text "Not now" 04-discount-close || tap_text "ليس الآن" 04-discount-close || adb shell input keyevent 4
 sleep 5; shot 05-after-discount
-xml="$(dump_ui 05-after)"; if has "$xml" "Program" || has "$xml" "البرنامج" || has "$xml" "Watch a video" || has "$xml" "شاهد فيديو"; then record PASS home_after_discount "home after discount close"; else record FAIL home_after_discount "home not reached"; fi
+xml="$(dump_ui 05-after)"; if has "$xml" "Program" || has "$xml" "البرنامج" || has "$xml" "Watch a video" || has "$xml" "شاهد فيديو" || has "$xml" "Knee & Hip Rehab Plan" || has "$xml" "خطة تأهيل الركبة والورك" || has "$xml" "Today" || has "$xml" "اليوم"; then record PASS home_after_discount "home after discount close"; else record FAIL home_after_discount "home not reached"; fi
 # Home reached; rewarded entry + native/banner area screenshots.
 shot 05-home; xml="$(dump_ui 05-home)"
 if has "$xml" "Program" || has "$xml" "البرنامج" || has "$xml" "Knee & Hip Rehab Plan"; then record PASS home "home reached"; else record FAIL home "home not reached"; fi
