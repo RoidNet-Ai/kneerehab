@@ -99,3 +99,29 @@ Official sources: NHS knee replacement recovery https://www.nhs.uk/conditions/kn
 Subscription: Pro is available as a weekly, monthly or yearly subscription, or as a one-time lifetime purchase; the price is shown in the app before you buy and may vary by country. A subscription renews automatically unless you cancel it before the renewal date in your store account settings.
 
 الاشتراك: تتوفر النسخة الكاملة باشتراك أسبوعي أو شهري أو سنوي، أو بشراء واحد مدى الحياة، ويظهر السعر في التطبيق قبل الشراء وقد يختلف حسب البلد. يتجدد الاشتراك تلقائيًا ما لم تلغه قبل موعد التجديد من إعدادات حسابك في المتجر.
+
+## 2027-01-01 fix (Omar Work #97, Muse verified live)
+
+Apple description and names updated and read back 2027-01-01 (CI run 53121386515).
+Google Play listing text below must be applied at send time: committing it now
+is blocked because Play sends draft-app changes for review automatically
+(changesNotSentForReview must not be set), and nothing is sent before
+Muhammad's APK gate. Play product Arabic listings are already applied.
+
+Add before the support line, English:
+
+Official sources: NHS knee replacement recovery https://www.nhs.uk/conditions/knee-replacement/recovery/ and NHS hip replacement recovery https://www.nhs.uk/conditions/hip-replacement/recovery/ . This app is independent and is not affiliated with or endorsed by the NHS.
+
+Subscription: Pro is available for 2.99 USD per week, 5.99 USD per month or 29.99 USD per year, or as a one-time lifetime purchase. Prices may vary by country. A subscription renews automatically unless you cancel it in Google Play before the renewal date. You can manage or cancel your subscription at any time in your Google Play account settings.
+
+Add before the support line, Arabic:
+
+المصادر الرسمية: تعافي تبديل الركبة لدى هيئة الصحة البريطانية https://www.nhs.uk/conditions/knee-replacement/recovery/ وتعافي تبديل الورك https://www.nhs.uk/conditions/hip-replacement/recovery/ . هذا التطبيق مستقل وغير تابع لهيئة الصحة البريطانية ولا يمثلها.
+
+الاشتراك: تتوفر النسخة الكاملة بسعر 2.99 دولار أسبوعيًا أو 5.99 دولار شهريًا أو 29.99 دولار سنويًا، أو بشراء واحد مدى الحياة، وقد تختلف الأسعار حسب البلد. يتجدد الاشتراك تلقائيًا ما لم تلغه في Google Play قبل موعد التجديد. يمكنك إدارة الاشتراك أو إلغاؤه في أي وقت من إعدادات حسابك في Google Play.
+
+Play title at send time: Knee & Hip Rehab Exercises / تمارين تأهيل الركبة والورك.
+Non-personalised ads claim verified in code: AdConfig.nonPersonalized =
+AdRequest(nonPersonalizedAds: true), used by the banner.
+Apple product Arabic localizations are blocked while product versions are
+READY_FOR_REVIEW (409 unmodifiable); Play Arabic product names are applied.
