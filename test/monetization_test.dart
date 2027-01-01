@@ -26,9 +26,13 @@ void main() {
         reason: 'the store forms declare tracking No and no ATT prompt is shown');
   });
 
-  test('an unconfigured store sells nothing and gates nothing', () async {
+  test('pinned store keys configure billing, paid stays locked', () async {
+    // RevenueCat public keys are pinned in IapConfig (2026-12-31), so
+    // billing is configured; fail-closed still means no purchase and no
+    // cached entitlement leaves Pro locked and invents no price.
     await Billing.start();
-    expect(Billing.configured, isFalse);
+    expect(Billing.configured, isTrue);
+    expect(Billing.isPro.value, isFalse);
     expect(await Billing.packages(), isEmpty,
         reason: 'no price is invented when the store is not wired');
     expect(await Billing.restore(), isFalse);
